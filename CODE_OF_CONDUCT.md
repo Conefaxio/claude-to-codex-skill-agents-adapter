@@ -1,0 +1,2 @@
+# Community standards
+We welcome respectful, constructive participation. Focus feedback on code, evidence and behavior, not people. Harassment, discriminatory language, threats and disclosure of others' private information are unacceptable. Maintainers may remove harmful content or restrict participation to protect contributors. Report abuse privately through GitHub's reporting tools; report security vulnerabilities through Security Advisories, not public issues.

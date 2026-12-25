@@ -1,0 +1,20 @@
+{
+  "status": "URL_WORKFLOW_PASS",
+  "public_url": "https://github.com/anthropics/claude-plugins-official.git",
+  "scope": "plugins/explanatory-output-style",
+  "commit": "c9308d8f85c0dd11919e9c9620743e5246980241",
+  "coverage": {
+    "supported": 1,
+    "total": 1
+  },
+  "one_outer_approval": true,
+  "tests": [
+    {
+      "actual_sha256": "9cd16637e08db5d38ce84df8fe4e35da9638f4e8160da5aafdac8517391f7a6c",
+      "expected_sha256": "9cd16637e08db5d38ce84df8fe4e35da9638f4e8160da5aafdac8517391f7a6c",
+      "id": "H001",
+      "status": "PASS"
+    }
+  ],
+  "rollback_config_absent": true
+}

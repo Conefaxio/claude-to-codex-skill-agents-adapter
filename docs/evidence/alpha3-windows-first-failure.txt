@@ -1,0 +1,1 @@
+Initial Windows UI regression: two test reads used the platform default cp1252 to decode UTF-8 HTML, causing UnicodeDecodeError. Test readers now explicitly decode UTF-8. The generated HTML already specifies UTF-8; no production behavior changed.

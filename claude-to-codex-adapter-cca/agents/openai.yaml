@@ -1,0 +1,7 @@
+interface:
+  display_name: "Claude to Codex Skill/Agents Adapter (CCA)"
+  short_description: "Migrate Claude Code extensions with verified plans"
+  icon_small: "./assets/adapter-icon.png"
+  icon_large: "./assets/adapter-icon-large.png"
+  brand_color: "#0F8F86"
+  default_prompt: "Use $claude-to-codex-adapter-cca to adapt a Claude Code repository to this project."

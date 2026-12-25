@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.codex-adapter/
+*.local.json
+private-evidence/
+dist/
+build/

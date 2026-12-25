@@ -1,0 +1,19 @@
+[
+  {
+    "project": "project-a",
+    "count": 1,
+    "matching": [
+      {
+        "name": "codex-adapter-from-claude",
+        "scope": "repo",
+        "enabled": true,
+        "isolated_path": false
+      }
+    ]
+  },
+  {
+    "project": "project-b",
+    "count": 0,
+    "matching": []
+  }
+]

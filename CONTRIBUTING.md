@@ -1,0 +1,3 @@
+# Contributing
+Use a separate branch, retain the upstream source/license and pin the revision. Add deterministic fixtures for each supported contract and negative cases for unsupported input. Do not weaken existing checks or claim full parity from schema validation alone. Run `python -B -m unittest discover -s tests -p 'test_*.py' -v` and include evidence for any native integration claim, with personal paths and credentials removed. New hook events require a documented mapping and actual runtime qualification. Do not rely on model reasoning for deterministic operations.
+For release changes, update VERSION and CHANGELOG, regenerate public manifests and archive hashes, and obtain maintainer approval for licenses and publication.

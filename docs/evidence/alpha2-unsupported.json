@@ -1,0 +1,6 @@
+{
+  "source": "https://github.com/zoharbabin/claude-code-message-timestamps",
+  "status": "BLOCKED",
+  "reason": "unsupported plugin manifest capability",
+  "target_hook_absent": true
+}

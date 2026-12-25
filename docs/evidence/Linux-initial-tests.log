@@ -1,0 +1,27 @@
+test_bad_sha (__main__.TestAdapter.test_bad_sha) ... ok
+test_build_exact_reproducible (__main__.TestAdapter.test_build_exact_reproducible) ... ok
+test_candidate_tamper (__main__.TestAdapter.test_candidate_tamper) ... ok
+test_extra_shell_operation (__main__.TestAdapter.test_extra_shell_operation) ... ok
+test_install_rollback_bytes (__main__.TestAdapter.test_install_rollback_bytes) ... ok
+test_no_execution_literal (__main__.TestAdapter.test_no_execution_literal) ... ok
+test_no_license (__main__.TestAdapter.test_no_license) ... ok
+test_path_traversal (__main__.TestAdapter.test_path_traversal) ... ok
+test_refuse_changed_config (__main__.TestAdapter.test_refuse_changed_config) ... ok
+test_rollback_conflict (__main__.TestAdapter.test_rollback_conflict) ... ok
+test_source_changed (__main__.TestAdapter.test_source_changed) ... ok
+test_unclassified_extra (__main__.TestAdapter.test_unclassified_extra) ... ok
+test_unquoted_heredoc (__main__.TestAdapter.test_unquoted_heredoc) ... ok
+test_unrecognized_manifest_capability (__main__.TestAdapter.test_unrecognized_manifest_capability) ... ok
+test_unsupported_event (__main__.TestAdapter.test_unsupported_event) ... ok
+test_unsupported_field (__main__.TestAdapter.test_unsupported_field) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.417s
+
+OK
+BUILT 1 handlers; no hooks installed
+BUILT 1 handlers; no hooks installed
+BUILT 1 handlers; no hooks installed
+BUILT 1 handlers; no hooks installed
+BUILT 1 handlers; no hooks installed
+BUILT 1 handlers; no hooks installed

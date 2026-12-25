@@ -1,0 +1,43 @@
+{
+  "adapter": "0.1.0-alpha.1",
+  "estimated_handler_coverage": {
+    "supported": 1,
+    "total": 1
+  },
+  "gaps": [
+    "model compliance and full cross-platform lifecycle not proven by static translation"
+  ],
+  "guarantee": "static handler translation only; actual session behavior requires native qualification",
+  "handlers": [
+    {
+      "event": "SessionStart",
+      "id": "H001",
+      "matcher": null,
+      "output": {
+        "hookSpecificOutput": {
+          "additionalContext": "You are in 'explanatory' output style mode, where you should provide educational insights about the codebase as you help with the user's task.\n\nYou should be clear and educational, providing helpful explanations while remaining focused on the task. Balance educational content with task completion. When providing insights, you may exceed typical length constraints, but remain focused and relevant.\n\n## Insights\nIn order to encourage learning, before and after writing code, always provide brief educational explanations about implementation choices using (with backticks):\n\"`\u2605 Insight \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\n[2-3 key educational points]\n`\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500`\"\n\nThese insights should be included in the conversation, not in the codebase. You should generally focus on interesting insights that are specific to the codebase or the code you just wrote, rather than general programming concepts. Do not wait until the end to provide insights. Provide them as you write code.",
+          "hookEventName": "SessionStart"
+        }
+      },
+      "source": "hooks-handlers/session-start.sh",
+      "source_sha256": "58efe97b7f5ccd384e0ee12a2f3dd2e75a38df35841a1b27ea6d9eb833c28912",
+      "statusMessage": "Claude adapter: explanatory-output-style",
+      "timeout": 10
+    }
+  ],
+  "permissions": [
+    "write new migration candidate only",
+    "separate approval before project hook installation and trust"
+  ],
+  "plugin": {
+    "name": "explanatory-output-style",
+    "version": "1.0.1"
+  },
+  "source_files": {
+    ".claude-plugin/plugin.json": "8e195dd839cb704af2ec926bbd822996398ea4cf310be1363d7ab791ba2242ae",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "README.md": "543754079554d2c58b72322edebcf09775a5fe74eafe1f5102c496388ab4aa82",
+    "hooks-handlers/session-start.sh": "58efe97b7f5ccd384e0ee12a2f3dd2e75a38df35841a1b27ea6d9eb833c28912",
+    "hooks/hooks.json": "f941cedcbac07688675fb8d0fad741e9ba13900d73416409861001efe3fedba9"
+  }
+}

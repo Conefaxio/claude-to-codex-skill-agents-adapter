@@ -1,0 +1,1 @@
+{"path": "/v1/responses", "observations": [{"role": "user", "prompt": "SYNTHETIC_ADAPTER_INVOKE"}, {"role": "user", "context_sha256": "127555b10864d8bca90c7d1b4f350fe62e31c01453764ccd8a70c27a5848491c", "full_skill_body": true, "marker_present": true}], "received_epoch": 1798224432.0036654}

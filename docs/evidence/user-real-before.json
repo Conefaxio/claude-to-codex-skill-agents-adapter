@@ -1,0 +1,15 @@
+{
+  "mode": "before",
+  "discovery": [
+    {
+      "project": "project-a",
+      "count": 0,
+      "matches": []
+    },
+    {
+      "project": "project-b",
+      "count": 0,
+      "matches": []
+    }
+  ]
+}

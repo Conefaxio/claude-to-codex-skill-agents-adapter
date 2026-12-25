@@ -1,0 +1,11 @@
+{
+  "H001.json": "9cd16637e08db5d38ce84df8fe4e35da9638f4e8160da5aafdac8517391f7a6c",
+  "H001.py": "decb3f3599dd0a9bb7b1d39e2ea210bbad9ae2592a68a794eca84bdda8458a79",
+  "hook-template.json": "5a9860dc88a3d32089cfbb2d2bda832f62d4a8a263624952004298f1702a4884",
+  "plan.json": "bbbdd41b0e5fc8bfae8529b15255f65f1815c7cee000c737c02c5262e9e2eb82",
+  "upstream/.claude-plugin/plugin.json": "8e195dd839cb704af2ec926bbd822996398ea4cf310be1363d7ab791ba2242ae",
+  "upstream/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "upstream/README.md": "543754079554d2c58b72322edebcf09775a5fe74eafe1f5102c496388ab4aa82",
+  "upstream/hooks-handlers/session-start.sh": "58efe97b7f5ccd384e0ee12a2f3dd2e75a38df35841a1b27ea6d9eb833c28912",
+  "upstream/hooks/hooks.json": "f941cedcbac07688675fb8d0fad741e9ba13900d73416409861001efe3fedba9"
+}

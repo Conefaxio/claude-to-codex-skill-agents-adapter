@@ -1,0 +1,4 @@
+name = "analyzer_cca"
+description = "Project Analyzer (CCA) - migration analyzer"
+model_reasoning_effort = "low"
+developer_instructions = "Read-only inventory, source provenance, license and capability classification; never execute upstream."

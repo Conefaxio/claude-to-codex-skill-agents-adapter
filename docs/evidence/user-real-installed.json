@@ -1,0 +1,31 @@
+{
+  "mode": "installed",
+  "discovery": [
+    {
+      "project": "project-a",
+      "count": 1,
+      "matches": [
+        {
+          "scope": "user",
+          "enabled": true,
+          "expected_path": true
+        }
+      ]
+    },
+    {
+      "project": "project-b",
+      "count": 1,
+      "matches": [
+        {
+          "scope": "user",
+          "enabled": true,
+          "expected_path": true
+        }
+      ]
+    }
+  ],
+  "turn_status": "completed",
+  "explicit_skill_invocation": true,
+  "full_skill_body_observed": true,
+  "provider": "loopback fixture; no model account"
+}

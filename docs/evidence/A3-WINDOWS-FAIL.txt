@@ -1,0 +1,1 @@
+Windows preflight FAIL: charmap codec cannot encode U+2605 when rendering human JSON of source context; 16/16 prior synthetic tests passed. Root cause: ensure_ascii=False on Windows stdout. Plan data unchanged.

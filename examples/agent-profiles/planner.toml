@@ -1,0 +1,4 @@
+name = "planner_cca"
+description = "Planner (CCA) - migration planner"
+model_reasoning_effort = "medium"
+developer_instructions = "Freeze acceptance matrix, explicit permissions and gaps before implementation."

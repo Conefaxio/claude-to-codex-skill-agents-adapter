@@ -1,0 +1,178 @@
+{
+  "Version": "0.1.0-alpha.3",
+  "Blockers": [],
+  "Packages": [
+    "Python.Python.3.12",
+    "Git.Git"
+  ],
+  "PackageInstaller": "Microsoft WinGet community source; exact IDs; user scope only; no upgrade",
+  "Git": "MISSING",
+  "AgreementNotice": "Approving accepts the selected package and WinGet source agreements. Python and Git license links: https://docs.python.org/3/license.html ; https://git-scm.com/about/free-and-open-source",
+  "SkillTarget": "C:\\fixture\\user\\.agents\\skills\\claude-to-codex-adapter-cca",
+  "PackageCommands": [
+    "winget install --id Python.Python.3.12 --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity",
+    "winget install --id Git.Git --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity"
+  ],
+  "Python": "MISSING or incompatible",
+  "Scope": "Only missing prerequisites and the CCA skill. Package manager may configure user PATH; refresh current process only. No manual machine PATH edits. No existing application upgrades, no automatic UAC approval.",
+  "CodexPresent": true
+}
+PLAN_ONLY: no changes made.
+PASS_PLAN_NO_ACTIONS
+{
+  "Version": "0.1.0-alpha.3",
+  "Blockers": [],
+  "Packages": [
+    "Python.Python.3.12",
+    "Git.Git"
+  ],
+  "PackageInstaller": "Microsoft WinGet community source; exact IDs; user scope only; no upgrade",
+  "Git": "MISSING",
+  "AgreementNotice": "Approving accepts the selected package and WinGet source agreements. Python and Git license links: https://docs.python.org/3/license.html ; https://git-scm.com/about/free-and-open-source",
+  "SkillTarget": "C:\\fixture\\user\\.agents\\skills\\claude-to-codex-adapter-cca",
+  "PackageCommands": [
+    "winget install --id Python.Python.3.12 --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity",
+    "winget install --id Git.Git --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity"
+  ],
+  "Python": "MISSING or incompatible",
+  "Scope": "Only missing prerequisites and the CCA skill. Package manager may configure user PATH; refresh current process only. No manual machine PATH edits. No existing application upgrades, no automatic UAC approval.",
+  "CodexPresent": true
+}
+DECLINED: no changes made.
+PASS_DECLINE_NO_ACTIONS
+{
+  "Version": "0.1.0-alpha.3",
+  "Blockers": [],
+  "Packages": [
+    "Python.Python.3.12",
+    "Git.Git"
+  ],
+  "PackageInstaller": "Microsoft WinGet community source; exact IDs; user scope only; no upgrade",
+  "Git": "MISSING",
+  "AgreementNotice": "Approving accepts the selected package and WinGet source agreements. Python and Git license links: https://docs.python.org/3/license.html ; https://git-scm.com/about/free-and-open-source",
+  "SkillTarget": "C:\\fixture\\user\\.agents\\skills\\claude-to-codex-adapter-cca",
+  "PackageCommands": [
+    "winget install --id Python.Python.3.12 --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity",
+    "winget install --id Git.Git --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity"
+  ],
+  "Python": "MISSING or incompatible",
+  "Scope": "Only missing prerequisites and the CCA skill. Package manager may configure user PATH; refresh current process only. No manual machine PATH edits. No existing application upgrades, no automatic UAC approval.",
+  "CodexPresent": true
+}
+PASS_INSTALL_MISSING_IN_ORDER
+{
+  "Version": "0.1.0-alpha.3",
+  "Blockers": [],
+  "Packages": [],
+  "PackageInstaller": "Microsoft WinGet community source; exact IDs; user scope only; no upgrade",
+  "Git": "git version 2.54.0",
+  "AgreementNotice": "Approving accepts the selected package and WinGet source agreements. Python and Git license links: https://docs.python.org/3/license.html ; https://git-scm.com/about/free-and-open-source",
+  "SkillTarget": "C:\\fixture\\user\\.agents\\skills\\claude-to-codex-adapter-cca",
+  "PackageCommands": [],
+  "Python": "3.12.5",
+  "Scope": "Only missing prerequisites and the CCA skill. Package manager may configure user PATH; refresh current process only. No manual machine PATH edits. No existing application upgrades, no automatic UAC approval.",
+  "CodexPresent": true
+}
+PASS_NO_REINSTALL
+{
+  "Version": "0.1.0-alpha.3",
+  "Blockers": [],
+  "Packages": [
+    "Python.Python.3.12"
+  ],
+  "PackageInstaller": "Microsoft WinGet community source; exact IDs; user scope only; no upgrade",
+  "Git": "git version 2.54.0",
+  "AgreementNotice": "Approving accepts the selected package and WinGet source agreements. Python and Git license links: https://docs.python.org/3/license.html ; https://git-scm.com/about/free-and-open-source",
+  "SkillTarget": "C:\\fixture\\user\\.agents\\skills\\claude-to-codex-adapter-cca",
+  "PackageCommands": [
+    "winget install --id Python.Python.3.12 --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity"
+  ],
+  "Python": "MISSING or incompatible",
+  "Scope": "Only missing prerequisites and the CCA skill. Package manager may configure user PATH; refresh current process only. No manual machine PATH edits. No existing application upgrades, no automatic UAC approval.",
+  "CodexPresent": true
+}
+PASS_PYTHON_ONLY
+{
+  "Version": "0.1.0-alpha.3",
+  "Blockers": [
+    "Windows Package Manager (WinGet) is missing. Automatic dependency installation is unavailable."
+  ],
+  "Packages": [
+    "Python.Python.3.12",
+    "Git.Git"
+  ],
+  "PackageInstaller": "Microsoft WinGet community source; exact IDs; user scope only; no upgrade",
+  "Git": "MISSING",
+  "AgreementNotice": "Approving accepts the selected package and WinGet source agreements. Python and Git license links: https://docs.python.org/3/license.html ; https://git-scm.com/about/free-and-open-source",
+  "SkillTarget": "C:\\fixture\\user\\.agents\\skills\\claude-to-codex-adapter-cca",
+  "PackageCommands": [
+    "winget install --id Python.Python.3.12 --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity",
+    "winget install --id Git.Git --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity"
+  ],
+  "Python": "MISSING or incompatible",
+  "Scope": "Only missing prerequisites and the CCA skill. Package manager may configure user PATH; refresh current process only. No manual machine PATH edits. No existing application upgrades, no automatic UAC approval.",
+  "CodexPresent": true
+}
+BLOCKED: no changes made.
+PASS_MISSING_MANAGER
+{
+  "Version": "0.1.0-alpha.3",
+  "Blockers": [
+    "Codex is required. Install Codex from https://developers.openai.com/codex/cli first."
+  ],
+  "Packages": [
+    "Python.Python.3.12",
+    "Git.Git"
+  ],
+  "PackageInstaller": "Microsoft WinGet community source; exact IDs; user scope only; no upgrade",
+  "Git": "MISSING",
+  "AgreementNotice": "Approving accepts the selected package and WinGet source agreements. Python and Git license links: https://docs.python.org/3/license.html ; https://git-scm.com/about/free-and-open-source",
+  "SkillTarget": "C:\\fixture\\user\\.agents\\skills\\claude-to-codex-adapter-cca",
+  "PackageCommands": [
+    "winget install --id Python.Python.3.12 --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity",
+    "winget install --id Git.Git --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity"
+  ],
+  "Python": "MISSING or incompatible",
+  "Scope": "Only missing prerequisites and the CCA skill. Package manager may configure user PATH; refresh current process only. No manual machine PATH edits. No existing application upgrades, no automatic UAC approval.",
+  "CodexPresent": false
+}
+BLOCKED: no changes made.
+PASS_MISSING_CODEX
+{
+  "Version": "0.1.0-alpha.3",
+  "Blockers": [
+    "CCA is already present. This installer never overwrites an existing skill."
+  ],
+  "Packages": [],
+  "PackageInstaller": "Microsoft WinGet community source; exact IDs; user scope only; no upgrade",
+  "Git": "git version 2.54.0",
+  "AgreementNotice": "Approving accepts the selected package and WinGet source agreements. Python and Git license links: https://docs.python.org/3/license.html ; https://git-scm.com/about/free-and-open-source",
+  "SkillTarget": "C:\\fixture\\user\\.agents\\skills\\claude-to-codex-adapter-cca",
+  "PackageCommands": [],
+  "Python": "3.12.5",
+  "Scope": "Only missing prerequisites and the CCA skill. Package manager may configure user PATH; refresh current process only. No manual machine PATH edits. No existing application upgrades, no automatic UAC approval.",
+  "CodexPresent": true
+}
+BLOCKED: no changes made.
+PASS_EXISTING_SKILL_REFUSED
+{
+  "Version": "0.1.0-alpha.3",
+  "Blockers": [],
+  "Packages": [
+    "Python.Python.3.12",
+    "Git.Git"
+  ],
+  "PackageInstaller": "Microsoft WinGet community source; exact IDs; user scope only; no upgrade",
+  "Git": "MISSING",
+  "AgreementNotice": "Approving accepts the selected package and WinGet source agreements. Python and Git license links: https://docs.python.org/3/license.html ; https://git-scm.com/about/free-and-open-source",
+  "SkillTarget": "C:\\fixture\\user\\.agents\\skills\\claude-to-codex-adapter-cca",
+  "PackageCommands": [
+    "winget install --id Python.Python.3.12 --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity",
+    "winget install --id Git.Git --exact --source winget --scope user --no-upgrade --accept-source-agreements --accept-package-agreements --disable-interactivity"
+  ],
+  "Python": "MISSING or incompatible",
+  "Scope": "Only missing prerequisites and the CCA skill. Package manager may configure user PATH; refresh current process only. No manual machine PATH edits. No existing application upgrades, no automatic UAC approval.",
+  "CodexPresent": true
+}
+PASS_MANAGER_FAILURE_STOPS
+WINDOWS_BOOTSTRAP_FIXTURE_9_PASS

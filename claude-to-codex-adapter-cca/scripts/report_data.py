@@ -1,0 +1,50 @@
+"""Safe projection of sealed workflow data for the read-only local interface."""
+from __future__ import annotations
+import json,pathlib,sys
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
+import adapter
+
+def load_report(work:pathlib.Path, demo=False):
+    work=work.resolve(strict=True)
+    preflight=work/"preflight.json"
+    blocked=work/"blocked.json"
+    if blocked.is_file() and not preflight.is_file():
+        b=adapter.read_json(blocked)
+        return {"status":"BLOCKED","title":"Compatibility gap detected","reason":str(b.get("reason","Unsupported capability")),"action":str(b.get("action","Assisted analysis required")),"demo":demo,"handlers":[]}
+    p=adapter.read_json(preflight);plan=p["plan"];sha=p["plan_sha256"]
+    if adapter.sha(adapter.encoded(plan))!=sha:raise ValueError("preflight plan integrity mismatch")
+    a=plan["analysis"]; coverage=a["estimated_handler_coverage"]
+    handlers=[{"id":r["id"],"event":r["event"],"source":r["source"],"target":"Native "+r["event"]+" hook","status":"ELIGIBLE"} for r in a["handlers"]]
+    result={"status":"AWAITING_APPROVAL","title":"Review compatibility","plugin":a["plugin"],
+            "commit":plan["commit"],"scope":plan["scope"],"repository":plan["repository"],
+            "project":"Sanitized project workspace" if demo else plan["project"],"plan_sha256":sha,
+            "coverage":coverage,"permissions":plan["permissions"],"gaps":plan["gaps"],
+            "handlers":handlers,"demo":demo,"tests":[],"native":"Not yet qualified"}
+    impl=work/"implementation.json"
+    if impl.is_file():
+        data=adapter.read_json(impl)
+        if data.get("outer_sha256")!=sha:raise ValueError("implementation receipt mismatch")
+        tests=data.get("tests",[])
+        expected={r["id"]:adapter.sha(adapter.encoded(r["output"])) for r in a["handlers"]}
+        valid=len(tests)==len(expected) and len({r.get("id") for r in tests})==len(expected) and all(r.get("status")=="PASS" and r.get("expected_sha256")==expected.get(r.get("id"))==r.get("actual_sha256") for r in tests)
+        result["tests"]=[{"id":r.get("id"),"status":r.get("status")} for r in tests]
+        result["status"]="STATIC_QA_PASS" if valid else "BLOCKED"
+        result["title"]="Static QA complete" if valid else "Validation blocked"
+        if valid:
+            for row in result["handlers"]:row["status"]="STATIC PASS"
+        # Observe the specific native hook configuration; no manufactured trust claims.
+        if not demo:
+            project=pathlib.Path(plan["project"]);target=project/".codex/hooks.json";receipt=project/".codex-adapter/receipt.json"
+            if target.is_file() and receipt.is_file():
+                r=adapter.read_json(receipt)
+                if r.get("plan_sha256")==data.get("install_sha256") and adapter.sha(target.read_bytes())==r.get("installed_sha256") and valid:
+                    result["status"]="INSTALLED_UNTRUSTED"
+                    result["title"]="Ready for native review"
+            elif not target.exists() and plan.get("existing_hooks_sha256") is None and not receipt.exists() and valid:
+                result["title"]="Static QA complete — not installed"
+    rollback=work/"rollback.json"
+    if rollback.is_file():
+        back=adapter.read_json(rollback)
+        if back.get("outer_sha256")!=sha or back.get("original_sha256")!=plan.get("existing_hooks_sha256"):raise ValueError("rollback receipt mismatch")
+        result["status"]="ROLLED_BACK";result["title"]="Configuration restored"
+    return result

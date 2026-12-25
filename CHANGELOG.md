@@ -1,0 +1,27 @@
+# Changelog
+## 0.1.0-alpha.3 (2026-12-25, public alpha prerelease)
+- Renamed product and CCA-owned skill/agent IDs; third-party names unchanged.
+- Native Codex UI metadata and original branding; English, responsive local compatibility dashboard generated from each plan/state.
+- Native-shell bootstraps detect missing Python/Git, request a consolidated approval and install via existing official package managers. Fail closed if prerequisites are unavailable.
+
+- Public release packaging with Apache-2.0, contribution and support guidelines, issue and pull request templates, and pinned CI.
+
+## 0.1.0-alpha.2 (release candidate)
+- User-scope install/uninstall and a consolidated URL-to-plan-to-implementation workflow.
+- Read-only public GitHub acquisition pins the commit, extracts regular blobs without checkout or upstream execution, and rejects out-of-scope inputs.
+- Immutable outer plan binds source, target configuration and adapter code; apply performs static QA and project-only install. Native trust and lifecycle checks remain explicit.
+- Existing alpha.1 static compiler is preserved unchanged; versioned qualification fixture remains valid.
+
+## 0.1.0-alpha.1 (release candidate)
+- Static read-only analysis and sealed capability plan for literal JSON context hooks.
+- Deterministic generation of Python handlers and manifest; no upstream execution.
+- Project-only installation planning, approval by hash and conflict-safe rollback.
+- Initial synthetic/adversarial tests and third-party qualification fixture.
+- Assisted migration guide retained for cases outside the static subset; unsupported capabilities are explicit.
+
+### Qualification
+- Final suite 27/27 Linux and 27/27 Windows (54 executions).
+- Native Codex 0.179.0 startup/resume qualification with actual request observations.
+- Unicode console output corrected; no change to canonical plan or generated candidate bytes.
+- Project-only skill setup/uninstall with SHA-pinned plan and conflict guards.
+- Public artifact hygiene review; owner license and publication approval pending.

@@ -1,0 +1,2 @@
+# Support
+Use GitHub Issues for reproducible defects and feature requests. Include the CCA version, Codex CLI version, OS, the public source URL and pinned revision where applicable, and a minimal sanitized reproduction. Never attach private repositories, real credentials, full transcripts or unredacted installation receipts. For vulnerabilities, use private security reporting. Alpha releases are experimental; no support response SLA is promised.

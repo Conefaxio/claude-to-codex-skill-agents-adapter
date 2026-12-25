@@ -1,0 +1,7 @@
+PLAYWRIGHT CHROMIUM QA
+PASS review screen from actual preflight
+PASS public demo approval disabled
+PASS 390px mobile no horizontal viewport overflow
+PASS copy approval request (clipboard only; no actions executed)
+PASS blocked state hides the approval controls
+PASS zero JavaScript errors

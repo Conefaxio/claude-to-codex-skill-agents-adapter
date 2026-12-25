@@ -1,0 +1,10 @@
+{
+  "technical_name": "claude-to-codex-adapter-cca",
+  "display_name": "Claude to Codex Skill/Agents Adapter (CCA)",
+  "short_description": "Migrate Claude Code extensions with verified plans",
+  "brand_color": "#0F8F86",
+  "icon_small": "PASS",
+  "icon_large": "PASS",
+  "default_prompt": "PASS",
+  "native_discovery": "PASS"
+}

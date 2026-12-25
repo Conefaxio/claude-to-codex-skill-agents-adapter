@@ -1,0 +1,88 @@
+# Claude to Codex Skill/Agents Adapter (CCA)
+
+<img src="claude-to-codex-adapter-cca/assets/adapter-icon-large.png" alt="CCA logo" width="96">
+
+[![QA](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/workflows/qa.yml/badge.svg)](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/workflows/qa.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
+[Download the prerelease](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/releases) · [Release status](RELEASE-STATUS.md) · [Security](SECURITY.md)
+**0.1.0-alpha.3 | Public alpha prerelease** · Windows / Linux / macOS · independent project (not affiliated with Anthropic or OpenAI)
+
+A guarded migration workflow for Claude Code extensions. It separates analysis, a hash-pinned acceptance contract, construction, explicit permission, runtime testing and rollback. It aims for observable parity, not a universal code translator or guaranteed identical model output.
+
+## Automatic support in this Alpha
+- Claude plugin manifests with a strictly classified source tree, license file and `hooks/hooks.json`.
+- Synchronous command hooks for `SessionStart` and `UserPromptSubmit`, where the source is a quoted, literal JSON heredoc emitted by Bash. The generated Python hook reproduces the JSON without running upstream code.
+- Exact allowed SessionStart matcher values; when upstream has no matcher, map to startup, resume, clear, compact rather than fabricate support for unrelated events.
+- Everything outside this narrow grammar is **BLOCKED for review**. The agent skill provides an assisted migration workflow; no claim that complex UI, arbitrary scripts, MCP or agents are translated automatically. The two earlier demonstrations (Replay Theater and Claude Clock) were assisted adaptations, not evidence of universal automation.
+
+## Install from a clean machine
+Download the release archive or clone this repository, then run the platform bootstrap. It works before Python is installed.
+
+**Windows (PowerShell):**
+```powershell
+.\install.ps1
+```
+
+**Linux / macOS (Bash):**
+```bash
+bash install.sh
+```
+
+The bootstrap detects Codex, Python 3.10+ and Git, shows exact missing package IDs/actions and asks once before installing. Windows uses existing WinGet, user scope only. Linux uses existing apt-get or dnf (may require sudo); macOS uses existing Homebrew. No package manager is installed silently. If a supported manager is missing, a dependency cannot be installed, or the OS blocks access, it stops before installing the skill. Native package installers configure supported PATH settings; the bootstrap refreshes the running shell and verifies the tools. Restart the terminal/Codex if necessary. Preview only: `.\install.ps1 -PlanOnly` or `bash install.sh --plan-only`.
+
+No administrator permissions are requested by CCA itself on Windows; mandatory OS prompts remain with the user. CCA never silently upgrades an existing working Python or Git, never installs Codex, and does not remove those shared dependencies on uninstall. Package manager actions can include required dependencies. See [Microsoft WinGet install](https://learn.microsoft.com/en-us/windows/package-manager/winget/install) and [Git for Windows install](https://git-scm.com/install/windows) for package-manager context.
+
+## Normal usage: one installation, one URL, one approval
+The bootstrap above is the recommended installation. If all prerequisites are present, you can also install only the skill with `python -I -B tools/setup_skill.py --user --interactive` (or use python3 on Unix) and answer the displayed approval. For automation, preview without `--interactive` and apply using `--apply --approve-sha <skill-plan-sha>`. Uninstall with `python -I -B tools/setup_skill.py --user --uninstall --interactive`. This puts the files under the official user skill directory `~/.agents/skills/claude-to-codex-adapter-cca`. No global hooks or agents are registered. A project-local alternative is below. 
+After installation, start Codex in the project you want to adapt into and say:
+
+> Use $claude-to-codex-adapter-cca to adapt https://github.com/owner/repository to Codex.
+
+The skill performs source pinning, an English visual compatibility report, one implementation approval, conversion, verification and rollback preparation. CCA has its own native skill name, logo, and agent-profile names; adapted resources retain their original names. The local dashboard is a read-only report generated at every state, not a separate install or authority surface. You should not need to run the plumbing commands yourself. Codex may require a specific native project/hook trust review; this cannot be bypassed and is disclosed before approval.
+The automatic path supports public GitHub HTTPS repository URLs (or commit-pinned tree URLs for a plugin directory). Unsupported repositories trigger a gap report and assisted planning, not a false success. An authorized local checkout remains supported. No claim of identical LLM behavior.
+
+## Install the skill (project scope)
+Preview a non-destructive skill installation:
+```sh
+python -I -B tools/setup_skill.py path/to/test-project
+```
+Apply only with the returned SHA:
+```sh
+python -I -B tools/setup_skill.py path/to/test-project --apply --approve-sha <skill-plan-sha>
+```
+The files are placed in the project-local `.agents/skills/claude-to-codex-adapter-cca` directory. No global configuration or hooks are changed. In Codex, use `$claude-to-codex-adapter-cca` when available; reload your project/session if needed. To remove the exact installed version (only unchanged files):
+```sh
+python -I -B tools/setup_skill.py path/to/test-project --uninstall --approve-sha <skill-plan-sha>
+```
+If the user edited or added any files, removal refuses; review changes manually.
+
+## Quick start
+From this repository, with a local checkout of a plugin in a separate source directory:
+
+```sh
+python -I -B claude-to-codex-adapter-cca/scripts/adapter.py --version
+python -I -B claude-to-codex-adapter-cca/scripts/adapter.py analyze path/to/plugin
+python -I -B claude-to-codex-adapter-cca/scripts/adapter.py build path/to/plugin path/to/new-candidate --approve-sha <plan-sha>
+python -I -B claude-to-codex-adapter-cca/scripts/install.py path/to/new-candidate path/to/test-project
+```
+
+Review the exact installation plan; apply only after approving its SHA:
+```sh
+python -I -B claude-to-codex-adapter-cca/scripts/install.py path/to/new-candidate path/to/test-project --apply --approve-sha <install-plan-sha>
+```
+Open Codex in the isolated project and review the individual generated hook via /hooks. Restart if needed for SessionStart. This tool never trusts anything automatically. Do not move the candidate while active. 
+```sh
+python -I -B claude-to-codex-adapter-cca/scripts/install.py path/to/new-candidate path/to/test-project --rollback --approve-sha <same-install-plan-sha>
+```
+If config changed after install, rollback refuses to overwrite. Retain the receipt for manual reconciliation. Hooks may run outside the host sandbox once trusted; only review and enable trusted candidate code. The receipt contains the original project configuration and is not intended for publication.
+
+Open [the local CCA dashboard preview](examples/report-preview.html) by downloading it and viewing it in a browser. Native Codex chooses the actual skill through its built-in UI; the local view is read-only and approval remains in Codex.
+
+## Test
+```sh
+python -B -m unittest discover -s tests -p 'test_*.py' -v
+```
+Bootstrap QA: `powershell -NoProfile -File tests/test_bootstrap.ps1` (Windows) or `bash tests/test_bootstrap.sh` (POSIX), using mocked package managers. No dependency is actually installed by those tests. Tests use synthetic files and isolated temp folders; no Codex account, API key or network is needed. Real CLI verification requires a trusted test project and a local synthetic provider or separately authorized model access. Version qualified for runtime must be stated in evidence.
+
+## License and provenance
+CCA's own code is licensed under [Apache-2.0](LICENSE). Third-party original works keep their license and attribution; do not assume a repository license applies to every embedded asset. See THIRD_PARTY.md. No personal logs, proprietary code, machine identifiers, or credentials belong in public issues or releases.
