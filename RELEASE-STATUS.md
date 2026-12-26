@@ -10,3 +10,5 @@ CCA Compatibility Check extends the previous public alpha with a read-only GitHu
 
 ## Scope
 Public alpha, literal JSON context-hook subset only, assisted migration elsewhere. No universal conversion or guarantee of native model behavior. Release artifacts preserve Apache-2.0 and third-party provenance. No source-derived report is published automatically.
+
+Prepublication CI identified a Windows containment-test path alias mismatch (resolved vs. unresolved temporary directory). The test now resolves both sides before asserting containment; the production check and the containment requirement are unchanged. The original failing run is https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/runs/51895207511.

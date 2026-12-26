@@ -91,8 +91,8 @@ class TestMarketplaceCheck(unittest.TestCase):
     def test_report_only_under_runner_temp(self):
         _, outputs, _ = self.invoke()
         report = pathlib.Path(outputs["report-path"])
-        self.assertTrue(report.is_relative_to(self.root))
-        self.assertFalse(report.is_relative_to(self.workspace))
+        self.assertTrue(report.resolve(strict=True).is_relative_to(self.root.resolve(strict=True)))
+        self.assertFalse(report.resolve(strict=True).is_relative_to(self.workspace.resolve(strict=True)))
 
 if __name__ == "__main__":
     unittest.main()
