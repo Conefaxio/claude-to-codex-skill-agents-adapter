@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, json, os, pathlib, re, subprocess, sys, urllib.parse
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 import adapter, install
-RELEASE="0.1.0-alpha.4"
+RELEASE="0.1.0-alpha.5"
 HERE=pathlib.Path(__file__).resolve().parent
 
 def parse_url(url):

@@ -56,3 +56,29 @@ jobs:
         env:
           CCA_OUTCOME: ${{ steps.blocked.outcome }}
         run: python -I -B -c "import os; assert os.environ['CCA_OUTCOME']=='failure'"
+
+  ctc-cli:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: CLI regression (Node core only)
+        shell: bash
+        run: |
+          node --version
+          npm --version
+          npm test
+      - name: Install both global shims in isolated prefix
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          npm pack --pack-destination "$tmp" --ignore-scripts
+          npm install -g --prefix "$tmp/prefix" --offline --ignore-scripts --no-audit --no-fund "$tmp"/conefaxio-claude-to-codex-skill-agents-adapter-*.tgz
+          export PATH="$tmp/prefix:$tmp/prefix/bin:$PATH"
+          test "$(ctc --version)" = "$(codex-transfer --version)"
+          ctc --help

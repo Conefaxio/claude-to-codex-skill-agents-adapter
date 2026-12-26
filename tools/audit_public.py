@@ -1,5 +1,5 @@
 """Conservative release hygiene scan. Only scans this repository distribution."""
-import pathlib,re,sys
+import hashlib,pathlib,re,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 RULES={
     "private-path":r"(?i)(?:[a-z]:[\\/]Users[\\/][^\\/\s]+[\\/]|/workspace/scratch/[a-z0-9]+|/home/[^/\s]+/\.codex/)",
@@ -15,6 +15,12 @@ for p in sorted(ROOT.rglob("*")):
     if not p.is_file():continue
     if p.name.startswith(".env") or p.suffix in {".pfx",".p12",".key",".pem"}:fail.append((str(rel),"sensitive filename"));continue
     if p.resolve()==pathlib.Path(__file__).resolve():continue
+    if rel.as_posix() == "docs/demo-ctc.gif":
+        data=p.read_bytes()
+        if not data.startswith(b"GIF89a") or data[-1:]!=b";" or hashlib.sha256(data).hexdigest()!="6fe63d213e3652bda4cd0b60a927f56c4277e0597d040d42054555022b7537da":
+            fail.append((str(rel),"unreviewed demo GIF bytes"))
+        else:scanned+=1
+        continue
     if rel.as_posix() in {"claude-to-codex-adapter-cca/assets/adapter-icon.png","claude-to-codex-adapter-cca/assets/adapter-icon-large.png"}:
         data=p.read_bytes()
         # Allow only simple generated static PNGs, no ancillary metadata chunks.

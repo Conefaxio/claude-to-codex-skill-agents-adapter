@@ -1,10 +1,10 @@
-# Release notes — CCA v0.1.0-alpha.4
-Public experimental alpha; not a stable release and not a universal translator.
+# Release notes — CCA v0.1.0-alpha.5
+Public experimental alpha. New primary CLI: ctc (alias codex-transfer), installable globally with npm from the tagged GitHub source.
 
-- New CCA Compatibility Check composite GitHub Action: analyze a checked-out Claude Code plugin directory without running upstream code, invoking Codex, installing hooks, or changing the source.
-- Fail-closed JSON report, static plan SHA and explicit supported/blocked status. Reports remain on the runner unless the caller deliberately uploads them.
-- New deterministic 32 KiB UTF-8 instruction-chain guard for assisted AGENTS.md migration. It counts bytes, includes separators and blocks rather than truncates. Current automatic hook compiler does not create AGENTS.md.
-- Existing local installation, review and rollback workflow is preserved.
-- Release gate: local regression, public hygiene and actual GitHub Actions CI checks. See repository Actions for exact results and platform coverage. Earlier native Codex CLI 0.179.0 evidence applies to the unchanged core.
+- List, initialize, convert a single skill, batch convert, project and parent-relative scope, and a read-only preview.
+- Creates Codex-native SKILL.md discovery metadata plus AGENTS.md; preserves original YAML and instructions, copies supporting resources without executing scripts, and relocates explicitly titled verbose agent sections without discarding rules.
+- Enforces a 32768-byte UTF-8 AGENTS.md budget. The Cloud mode keeps the complete body in numbered reference parts when needed and creates a local Agent Plugins 1.0.0-format package directory. No live Cloud upload or arbitrary skill runtime parity is claimed.
+- No runtime npm dependencies. Windows, Linux and macOS CLI and isolated npm installation smoke checks run in CI; see the exact release commit.
+- Includes the existing CCA Compatibility Check Action, local approval/rollback workflow, new deterministic CLI regression tests and a 10-second synthetic demo recorded from actual commands.
 
-The existing scope limits remain: automatic literal context-hook subset only; no guarantee of identical model behavior or universal compatibility. Apache-2.0; independent of Anthropic and OpenAI.
+Independent project, Apache-2.0 for CCA code; source licenses remain applicable. Cursor runtime and Cloud deployment are not certified.

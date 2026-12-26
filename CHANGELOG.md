@@ -1,4 +1,9 @@
 # Changelog
+## 0.1.0-alpha.5 (2026-12-26, public alpha prerelease)
+- Added globally installable ctc and codex-transfer command, preserving source documents and hierarchy without executing code.
+- Added local Cloud package output, validated manifest schema and fail-closed UTF-8 instruction budget.
+- Added Node core-only regression tests, global installation checks and real synthetic demo GIF.
+
 ## 0.1.0-alpha.4 (2026-12-26, public alpha prerelease)
 - Added CCA Compatibility Check GitHub Action: static read-only analysis, no hooks installed or executed.
 - Added deterministic UTF-8 instruction budget gate for assisted migrations, with boundary and combined-chain tests.

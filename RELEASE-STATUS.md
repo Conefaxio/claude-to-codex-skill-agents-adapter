@@ -1,14 +1,11 @@
-# CCA public alpha prerelease | 0.1.0-alpha.4
-CCA Compatibility Check extends the previous public alpha with a read-only GitHub Action and a deterministic instruction-budget guard.
+# CCA public alpha prerelease | 0.1.0-alpha.5
+The local CTC CLI has independent text-conversion scope; the earlier literal-hook compiler and Action remain intact.
 
-## Local gates
-- Python regression suite includes prior 43 tests plus static Action and instruction-budget tests.
-- The actual Action is qualified through GitHub CI for supported and blocked synthetic fixtures across Ubuntu, Windows and macOS. Consult the Actions run for the exact published commit; do not treat local tests as remote qualification.
-- Prior alpha.3 bootstrap evidence remains in docs/evidence, including simulated missing-dependency install sequencing, refusal, and rollback; pristine OS downloads and live macOS installation are still unqualified.
-- Prior native CLI 0.179.0 qualifications remain historical evidence for the unchanged static compiler and workflow. No paid model is needed for the Action.
-- The Action does not generate, install or trust AGENTS.md. In assisted migrations, the explicit instruction-chain budget helper blocks oversized UTF-8 inputs before approval; the caller must provide the applicable chain and any lower limit. See [Codex instruction discovery](https://developers.openai.com/codex/guides/agents-md).
+Local evidence:
+- 13 Node regression tests passed, including nested and parent scope, batch preflight, no overwrite, no source execution, exact 32768-byte boundary, UTF-8 splits, reference preservation, unsafe source and unsupported configuration.
+- Actual isolated global npm install verified ctc and codex-transfer shims and a real synthetic conversion. See docs/evidence/ctc-demo-transcript.txt.
+- Actual Cloud bundle manifest verified against the official Agent Plugins 1.0.0 JSON Schema; source URL https://agent-plugins.org/schemas/1.0.0/plugin.schema.json, retrieved schema SHA-256 0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883. The bundle structure and AGENTS.md plus all numbered parts met the 32 KiB cap. This is schema/structure validation, not native Cloud or Cursor runtime certification.
+- The 10-second GIF is rendered from the sanitized real CLI transcript; its bytes are pinned by the public audit.
+- Existing Python and installer regressions and real GitHub CI must pass before release. See the Actions run of the exact published commit. Historical alpha.4 Action CI: https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/runs/51895310347.
 
-## Scope
-Public alpha, literal JSON context-hook subset only, assisted migration elsewhere. No universal conversion or guarantee of native model behavior. Release artifacts preserve Apache-2.0 and third-party provenance. No source-derived report is published automatically.
-
-Prepublication CI identified a Windows containment-test path alias mismatch (resolved vs. unresolved temporary directory). The test now resolves both sides before asserting containment; the production check and the containment requirement are unchanged. The original failing run is https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/runs/51895207511.
+Automatic scope remains restricted: text conversion does not prove semantic parity, install arbitrary hooks, transfer permissions or invoke an upstream program. The independent CCA migration workflow handles unsupported client-native capabilities with explicit approval. No sensitive user files were used as fixtures. Apache-2.0.

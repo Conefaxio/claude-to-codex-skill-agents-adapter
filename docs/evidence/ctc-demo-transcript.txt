@@ -1,0 +1,13 @@
+$ ctc --version
+0.1.0-alpha.5
+
+$ ctc list
+1 skill(s)
+demo-skill
+
+$ ctc convert demo-skill
+CONVERT demo-skill | 423/32768 bytes
+OK ~/.agents/skills/demo-skill
+
+$ codex-transfer --version
+0.1.0-alpha.5

@@ -1,0 +1,24 @@
+{
+  "name": "@conefaxio/claude-to-codex-skill-agents-adapter",
+  "version": "0.1.0-alpha.5",
+  "description": "Local, fail-closed Claude skill to Codex instruction converter.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter.git"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "ctc": "bin/ctc.js",
+    "codex-transfer": "bin/ctc.js"
+  },
+  "files": [
+    "bin/ctc.js",
+    "lib/ctc.js"
+  ],
+  "scripts": {
+    "test": "node --test tests/ctc.test.js"
+  }
+}

@@ -5,9 +5,37 @@
 [![QA](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/workflows/qa.yml/badge.svg)](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/workflows/qa.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 [Download the prerelease](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/releases) · [Release status](RELEASE-STATUS.md) · [Security](SECURITY.md)
-**0.1.0-alpha.4 | Public alpha prerelease** · Windows / Linux / macOS · independent project (not affiliated with Anthropic or OpenAI)
+**0.1.0-alpha.5 | Public alpha prerelease** · Windows / Linux / macOS · independent project (not affiliated with Anthropic or OpenAI)
 
 A guarded migration workflow for Claude Code extensions. It separates analysis, a hash-pinned acceptance contract, construction, explicit permission, runtime testing and rollback. It aims for observable parity, not a universal code translator or guaranteed identical model output.
+
+## Quick Start: ctc CLI
+
+Install globally from the versioned GitHub source (Node.js 18+; no runtime npm dependencies):
+
+~~~bash
+npm install -g git+https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter.git#v0.1.0-alpha.5
+ctc --version
+ctc list
+ctc convert my-skill --dry-run
+ctc convert my-skill
+ctc convert --all
+ctc convert my-skill --cloud
+ctc init
+codex-transfer list
+~~~
+
+**User scope:** reads ~/.claude/skills/ and writes ~/.agents/skills/<skill>/AGENTS.md, preserving nested skill paths. Add --project to list or convert the current project's .claude/skills into its .agents/skills. Use ctc convert .. +team/my-skill to explicitly select the parent project's scope and preserve team/my-skill. ctc init creates .agents/skills in the current directory. If --cloud is used without a skill name, exactly one skill must be discoverable; otherwise supply a name or --all.
+
+**Native discovery:** Codex and other Agent Skills clients discover SKILL.md, not AGENTS.md by itself. CTC writes both: a valid SKILL.md discovery wrapper and the transformed AGENTS.md, with source provenance. Original frontmatter and instructions are preserved under references/ctc-original.md. Only specifically titled long agent-description sections are relocated verbatim into references, never silently deleted. Supporting resources retain relative paths; unsupported client-specific settings, hooks, configuration and ambiguous cases are blocked for separate CCA review.
+
+**Cloud:** a normal conversion that exceeds 32768 UTF-8 bytes is blocked before writing. --cloud preserves the full original body as numbered bounded reference parts when needed; it does not summarize or truncate rules. It additionally prepares an Agent Plugins 1.0.0-format local package directory at ~/.agents/ctc-cloud/<skill>/ (or the selected project's equivalent), with plugin.json and skills/<skill>/SKILL.md. This is a local package, not a remote upload or a proven Cloud activation. Review licenses and tool dependencies before sharing or enabling it. Existing outputs are never overwritten. A disk failure can leave a partial new output and requires manual review rather than automatic deletion.
+
+**Compatibility:** [Agent Plugins 1.0.0 schema target](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json); [Agent Skills specification](https://agentskills.io/specification). Claude Code is the source format; Codex is the primary target and Cursor supports the portable skill format. Native Cursor and Codex Cloud sessions for arbitrary converted skills have not been certified, and the CLI does not assert universal parity.
+
+![Agent Plugins 1.0.0 manifest schema validated](https://img.shields.io/badge/Agent%20Plugins%201.0.0-manifest%20schema%20validated-brightgreen) ![Claude Code to Codex, Cursor package target](https://img.shields.io/badge/Claude%20Code%20%E2%86%92%20Codex-Cursor%20package%20target-blue)
+
+![Synthetic ctc convert demonstration](docs/demo-ctc.gif)
 
 ## Automatic support in this Alpha
 - Claude plugin manifests with a strictly classified source tree, license file and `hooks/hooks.json`.
@@ -56,7 +84,7 @@ python -I -B tools/setup_skill.py path/to/test-project --uninstall --approve-sha
 ```
 If the user edited or added any files, removal refuses; review changes manually.
 
-## Quick start
+## Advanced: static hook compiler
 From this repository, with a local checkout of a plugin in a separate source directory:
 
 ```sh
@@ -102,7 +130,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: Conefaxio/claude-to-codex-skill-agents-adapter@v0.1.0-alpha.4
+      - uses: Conefaxio/claude-to-codex-skill-agents-adapter@v0.1.0-alpha.5
         id: cca
         with:
           source-dir: .
