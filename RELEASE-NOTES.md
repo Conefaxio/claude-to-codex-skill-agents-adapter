@@ -1,10 +1,10 @@
-# Release notes — CCA v0.1.0-alpha.3
-This is the first public **experimental alpha prerelease**, not a stable release or universal translator.
+# Release notes — CCA v0.1.0-alpha.4
+Public experimental alpha; not a stable release and not a universal translator.
 
-- One skill installation, public repository URL, pinned compatibility plan, consolidated implementation approval, deterministic migration and rollback preparation.
-- Native skill metadata, English responsive read-only report, four optional CCA agent profiles.
-- Windows PowerShell and POSIX bootstrap; missing Python/Git installation requires explicit approval and an existing supported package manager.
-- Automated support is restricted to the literal JSON context-hook grammar described in README. Other capabilities are explicitly blocked or require assisted migration.
-- Qualified on Codex CLI 0.179.0 using real native hook observation with a synthetic local provider, not paid model evaluation. Windows and Linux regression 43/43 each; 9/9 bootstrap fixtures each; real Windows healthy-prerequisite installation verified. Clean-machine missing-dependency installation and live macOS package installation remain unqualified.
+- New CCA Compatibility Check composite GitHub Action: analyze a checked-out Claude Code plugin directory without running upstream code, invoking Codex, installing hooks, or changing the source.
+- Fail-closed JSON report, static plan SHA and explicit supported/blocked status. Reports remain on the runner unless the caller deliberately uploads them.
+- New deterministic 32 KiB UTF-8 instruction-chain guard for assisted AGENTS.md migration. It counts bytes, includes separators and blocks rather than truncates. Current automatic hook compiler does not create AGENTS.md.
+- Existing local installation, review and rollback workflow is preserved.
+- Release gate: local regression, public hygiene and actual GitHub Actions CI checks. See repository Actions for exact results and platform coverage. Earlier native Codex CLI 0.179.0 evidence applies to the unchanged core.
 
-Download the distribution ZIP, verify SHA-256, then follow README. Source archives also contain the installer and all tests.
+The existing scope limits remain: automatic literal context-hook subset only; no guarantee of identical model behavior or universal compatibility. Apache-2.0; independent of Anthropic and OpenAI.

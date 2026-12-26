@@ -2,7 +2,7 @@
 name: claude-to-codex-adapter-cca
 description: Bring a Claude Code repository URL, plugin, hook, skill or agent into Codex. Analyze and present one compatibility-and-permissions plan, then adapt and validate after user approval. Use when the user says adapt a Claude repository or explicitly invokes this skill.
 ---
-# Claude to Codex Skill/Agents Adapter (CCA) | 0.1.0-alpha.3
+# Claude to Codex Skill/Agents Adapter (CCA) | 0.1.0-alpha.4
 
 ## User-facing contract
 Use English for the installer, reports, approval prompts, and public documentation. The preflight command emits a polished local `report.html`; link the report in Codex alongside the single approval question. The dashboard is read-only and never grants permissions. After implementation or rollback, link the new state-specific report.
@@ -14,3 +14,6 @@ The user installs this skill once, provides the repository URL (or an authorized
 4. After explicit approval of the full plan, execute `python -I -B scripts/workflow.py apply <work-dir> --approve-sha <plan-sha>` for the automatic path. It deterministically builds, compares each generated handler, verifies source and existing configuration, and installs in the project only. It does not trust hooks. For assisted cases use the approved scoped plan and automated tests; keep source, license and failures. Do not launch extra reasoning agents for mechanical steps.
 5. Codex may require native project or per-hook trust. Include this fact in the consolidated report so the user knows before consenting. Review each generated hook individually; never trust all, bypass approval or disable sandbox. If the host requires a user action, surface only that specific approval; otherwise continue without asking routine questions. Verify live behavior using actual Codex and a local synthetic provider where applicable; use real model quota only if necessary and explicitly approved.
 6. Return the result with actual/expected tests, remaining gaps, evidence and exact revision; keep the generated migration available. `python -I -B scripts/workflow.py rollback <work-dir> --approve-sha <same-plan-sha>` restores original config if unchanged. No hidden global modifications. 
+
+## Instruction-document gate (assisted adaptations)
+The automatic literal-hook compiler does not generate AGENTS.md. If an assisted migration proposes creating or changing AGENTS.md or AGENTS.override.md, identify the applicable root-to-target instruction chain including existing instructions. Before approval, run the installed scripts/instruction_budget.py on the exact UTF-8 candidate and the other applicable files. Its conservative maximum is 32768 bytes combined; use --limit for a lower configured budget. Never truncate or silently drop rules. BLOCK on an over-budget, unreadable or incomplete chain; report the gap and ask for a revised plan. Recheck the exact installed bytes after approval. Account for global instructions and custom fallback filenames where applicable.

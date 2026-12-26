@@ -1,4 +1,9 @@
 # Changelog
+## 0.1.0-alpha.4 (2026-12-26, public alpha prerelease)
+- Added CCA Compatibility Check GitHub Action: static read-only analysis, no hooks installed or executed.
+- Added deterministic UTF-8 instruction budget gate for assisted migrations, with boundary and combined-chain tests.
+- Added Action integration QA on Ubuntu, Windows and macOS.
+
 ## 0.1.0-alpha.3 (2026-12-25, public alpha prerelease)
 - Renamed product and CCA-owned skill/agent IDs; third-party names unchanged.
 - Native Codex UI metadata and original branding; English, responsive local compatibility dashboard generated from each plan/state.

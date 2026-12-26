@@ -5,7 +5,7 @@
 [![QA](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/workflows/qa.yml/badge.svg)](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/workflows/qa.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 [Download the prerelease](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/releases) · [Release status](RELEASE-STATUS.md) · [Security](SECURITY.md)
-**0.1.0-alpha.3 | Public alpha prerelease** · Windows / Linux / macOS · independent project (not affiliated with Anthropic or OpenAI)
+**0.1.0-alpha.4 | Public alpha prerelease** · Windows / Linux / macOS · independent project (not affiliated with Anthropic or OpenAI)
 
 A guarded migration workflow for Claude Code extensions. It separates analysis, a hash-pinned acceptance contract, construction, explicit permission, runtime testing and rollback. It aims for observable parity, not a universal code translator or guaranteed identical model output.
 
@@ -86,3 +86,28 @@ Bootstrap QA: `powershell -NoProfile -File tests/test_bootstrap.ps1` (Windows) o
 
 ## License and provenance
 CCA's own code is licensed under [Apache-2.0](LICENSE). Third-party original works keep their license and attribution; do not assume a repository license applies to every embedded asset. See THIRD_PARTY.md. No personal logs, proprietary code, machine identifiers, or credentials belong in public issues or releases.
+
+## GitHub Actions: CCA Compatibility Check
+In a repository containing a Claude Code plugin, check out a reviewed revision before using the static check. It runs without Codex, a model API key, upstream execution, or hook installation. The action fails closed on unsupported inputs (including arbitrary hooks or agents), emits a JSON report on the runner and exposes its status and plan SHA. Treat the report as source-derived data: it is not automatically uploaded or written into the repository.
+
+~~~yaml
+name: CCA compatibility
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: Conefaxio/claude-to-codex-skill-agents-adapter@v0.1.0-alpha.4
+        id: cca
+        with:
+          source-dir: .
+~~~
+
+Use the exact release commit SHA instead of a movable tag when stricter supply-chain pinning is needed. Use ordinary pull_request workflows with read-only permissions; do not run untrusted checkouts with privileged pull_request_target credentials. The action's SUPPORTED_STATIC result is not a guarantee of subsequent native Codex behavior. The local skill remains the tool for approved installation and migration.
+
+The automatic compiler does not create AGENTS.md. The assisted workflow must enforce a conservative combined 32 KiB (32768-byte) UTF-8 instruction-chain gate before approving any proposed AGENTS.md changes, honoring lower configured limits. No automatic truncation is allowed.

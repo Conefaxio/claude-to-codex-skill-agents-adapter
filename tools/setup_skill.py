@@ -7,7 +7,7 @@ NAME="claude-to-codex-adapter-cca"
 VERSION=(ROOT/"VERSION").read_text(encoding="utf-8").strip()
 FILES=("SKILL.md","references/contract.md","references/roles.md",
        "scripts/adapter.py","scripts/install.py","scripts/inventory.py","scripts/workflow.py",
-       "scripts/report_data.py","scripts/render_report.py","agents/openai.yaml","assets/adapter-icon.png","assets/adapter-icon-large.png","assets/adapter-logo.svg","assets/report-template.html")
+       "scripts/report_data.py","scripts/render_report.py","scripts/instruction_budget.py","agents/openai.yaml","assets/adapter-icon.png","assets/adapter-icon-large.png","assets/adapter-logo.svg","assets/report-template.html")
 RECEIPT=".adapter-skill-receipt.json"
 def encode(v):return (json.dumps(v,sort_keys=True,ensure_ascii=True,indent=2)+"\n").encode()
 def digest(b):return hashlib.sha256(b).hexdigest()

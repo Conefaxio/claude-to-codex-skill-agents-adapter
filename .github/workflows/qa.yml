@@ -21,3 +21,38 @@ jobs:
       - if: runner.os != 'Windows'
         shell: bash
         run: bash tests/test_bootstrap.sh
+
+  marketplace-action:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check supported synthetic plugin
+        id: supported
+        uses: ./
+        with:
+          source-dir: tests/fixtures/marketplace_supported
+      - name: Verify actual action result
+        shell: bash
+        env:
+          CCA_STATUS: ${{ steps.supported.outputs.status }}
+          CCA_SHA: ${{ steps.supported.outputs.plan-sha256 }}
+          CCA_REPORT: ${{ steps.supported.outputs.report-path }}
+        run: |
+          python -I -B -c "import json,os,pathlib; r=json.loads(pathlib.Path(os.environ['CCA_REPORT']).read_text(encoding='utf-8')); assert r['status']==os.environ['CCA_STATUS']=='SUPPORTED_STATIC'; assert r['plan_sha256']==os.environ['CCA_SHA'] and len(r['plan_sha256'])==64"
+      - name: Reject unsupported repository
+        id: blocked
+        continue-on-error: true
+        uses: ./
+        with:
+          source-dir: .
+      - name: Verify fail-closed result
+        if: always()
+        shell: bash
+        env:
+          CCA_OUTCOME: ${{ steps.blocked.outcome }}
+        run: python -I -B -c "import os; assert os.environ['CCA_OUTCOME']=='failure'"
