@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, contextlib, io, json, os, pathlib, re, subprocess, sys, urllib.parse
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 import adapter, install, graphify_evidence
-RELEASE="0.1.0-alpha.5"
+RELEASE="0.1.0-alpha.6"
 HERE=pathlib.Path(__file__).resolve().parent
 
 def parse_url(url):

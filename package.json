@@ -1,6 +1,6 @@
 {
   "name": "@conefaxio/claude-to-codex-skill-agents-adapter",
-  "version": "0.1.0-alpha.5",
+  "version": "0.1.0-alpha.6",
   "description": "Local, fail-closed Claude skill to Codex instruction converter.",
   "license": "Apache-2.0",
   "repository": {

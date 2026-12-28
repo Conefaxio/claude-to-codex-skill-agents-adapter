@@ -2,7 +2,7 @@
 name: claude-to-codex-adapter-cca
 description: Bring a Claude Code repository URL, plugin, hook, skill or agent into Codex. Analyze and present one compatibility-and-permissions plan, then adapt and validate after user approval. Use when the user says adapt a Claude repository or explicitly invokes this skill.
 ---
-# Claude to Codex Skill/Agents Adapter (CCA) | 0.1.0-alpha.5
+# Claude to Codex Skill/Agents Adapter (CCA) | 0.1.0-alpha.6
 
 ## User-facing contract
 Use English for the installer, reports, approval prompts, and public documentation. The preflight command emits a polished local `report.html`; link the report in Codex alongside the single approval question. The dashboard is read-only and never grants permissions. After implementation or rollback, link the new state-specific report.

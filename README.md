@@ -5,7 +5,7 @@
 [![QA](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/workflows/qa.yml/badge.svg)](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/workflows/qa.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 [Download the prerelease](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/releases) · [Release status](RELEASE-STATUS.md) · [Security](SECURITY.md)
-**0.1.0-alpha.5 | Public alpha prerelease** · Windows / Linux / macOS · independent project (not affiliated with Anthropic or OpenAI)
+**0.1.0-alpha.6 | Experimental alpha prerelease** · Windows / Linux / macOS · independent project (not affiliated with Anthropic or OpenAI)
 
 A guarded migration workflow for Claude Code extensions. It separates analysis, a hash-pinned acceptance contract, construction, explicit permission, runtime testing and rollback. It aims for observable parity, not a universal code translator or guaranteed identical model output.
 
@@ -14,7 +14,7 @@ A guarded migration workflow for Claude Code extensions. It separates analysis, 
 Install globally from the versioned GitHub source (Node.js 18+; no runtime npm dependencies):
 
 ~~~bash
-npm install -g git+https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter.git#v0.1.0-alpha.5
+npm install -g git+https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter.git#v0.1.0-alpha.6
 ctc --version
 ctc list
 ctc convert my-skill --dry-run
@@ -55,7 +55,7 @@ python -I -B claude-to-codex-adapter-cca/scripts/workflow.py prepare \
   --graphify-python /absolute/path/cca-graphify-venv/bin/python
 ```
 
-The local HTML report now presents source/preview node and edge counts, hashes, explicit source-to-target mappings, graph-observation gaps and separate component review items. Raw code-only graphs are retained under `graphify-source/output/graphify-out/graph.json` and `graphify-target/output/graphify-out/graph.json`; use them to investigate exact relationships with the local Graphify query tools; consult the pinned upstream documentation for syntax. The preflight seals each graph and its input files; the apply step checks those seals and verifies that the generated candidate is byte-identical to the preview before any project installation.
+The [Windows native requalification report](docs/evidence/graphify-native-windows-pilots.md) documents all three bounded pilots, including the Replay R3 worker provenance fix. The local HTML report now presents source/preview node and edge counts, hashes, explicit source-to-target mappings, graph-observation gaps and separate component review items. Raw code-only graphs are retained under `graphify-source/output/graphify-out/graph.json` and `graphify-target/output/graphify-out/graph.json`; use them to investigate exact relationships with the local Graphify query tools; consult the pinned upstream documentation for syntax. The preflight seals each graph and its input files; the apply step checks those seals and verifies that the generated candidate is byte-identical to the preview before any project installation.
 
 For assisted migrations, use the same evidence engine directly on explicitly selected local source and target scopes (200 files / 10 MB maximum each):
 ```bash
@@ -161,7 +161,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: Conefaxio/claude-to-codex-skill-agents-adapter@v0.1.0-alpha.5
+      - uses: Conefaxio/claude-to-codex-skill-agents-adapter@v0.1.0-alpha.6
         id: cca
         with:
           source-dir: .

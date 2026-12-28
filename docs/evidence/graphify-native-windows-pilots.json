@@ -1,0 +1,131 @@
+{
+  "format": "CCA_NATIVE_WINDOWS_REQUALIFICATION_V1",
+  "platform": "Windows; Codex CLI 0.179.0; Python 3.12.5; Node 24.14.1; Graphify 0.9.136",
+  "cca_revision": "5605234a12ceb3c8d2028535b57b36e2092381a1",
+  "windows_python": 74,
+  "node": 13,
+  "local_graphify_tokens": 0,
+  "clock": {
+    "mode": "assisted",
+    "windows_native_turns": 3,
+    "zones": 5,
+    "same_session_resume": true,
+    "provider": "loopback synthetic",
+    "rollback": "PASS",
+    "observation_sha256": "9e322d0e2aff0f2eca226d530c7b4d5123989d21d5d601c856278aded6157796"
+  },
+  "explanatory": {
+    "mode": "automatic",
+    "native_context_counts": [
+      0,
+      1,
+      2
+    ],
+    "context_length": 1018,
+    "context_sha256": "15db23026af0a713ebea6dde0e24134f68756681ffe0ed8e317e1a773abe6093",
+    "expected_output_sha256": "9cd16637e08db5d38ce84df8fe4e35da9638f4e8160da5aafdac8517391f7a6c",
+    "same_session_resume": true,
+    "provider": "loopback synthetic",
+    "rollback": "PASS",
+    "observation_sha256": "ab05eeda4e8f03aeedb53b13ee3a014122bb2e63df454cad086d74e869f0106c"
+  },
+  "replay": {
+    "mode": "assisted",
+    "r2": {
+      "status": "FUNCTIONAL_REPLAY_PASS_WITH_UNRESOLVED_PROVENANCE_GAP",
+      "replay_edits": 2,
+      "turns": 1,
+      "distinct_tool_ids": 2,
+      "distinct_turn_ids": 2,
+      "gaps": [
+        {
+          "kind": "PROMPT_WHILE_ACTIVE"
+        }
+      ],
+      "native_browser": "PASS",
+      "actual_files_verified": true,
+      "replay_sha256": "f87cbc048db88610ff7f0cfa624603cbd024253fd3bbd27968149d91855d7a26",
+      "html_sha256": "80f3a6c1ae7f4d26b8584d9925cad37e733564848f26b4a26fd66a5de39fb931",
+      "model": "gpt-5.6-luna low",
+      "input_tokens": 18673,
+      "cached_input_tokens": 153115,
+      "output_tokens": 696,
+      "reasoning_tokens": 326
+    },
+    "r3": {
+      "status": "PASS_NATIVE_R3_CONFIRMED_WORKER_PROMPT_PROVENANCE",
+      "replay_edits": 2,
+      "turns": 1,
+      "distinct_tool_ids": 2,
+      "distinct_turn_ids": 2,
+      "gaps": [],
+      "worker_prompt_correlated": true,
+      "lifecycle": [
+        {
+          "event": "SessionStart",
+          "turn": null,
+          "agent": null,
+          "tool": null
+        },
+        {
+          "event": "UserPromptSubmit",
+          "turn": "2377918fc28aae20c7d811019bb22c4db2cf316a8aaddaf19640f87e458158d2",
+          "agent": null,
+          "tool": null
+        },
+        {
+          "event": "SubagentStart",
+          "turn": "80c275feea21592464fe606477f9e4391d6fead58b5a9109dda1e989abf51c61",
+          "agent": "e4c284581c7231411090da10364c898039ee7b5f79d38879af4f1c4318f55514",
+          "tool": null
+        },
+        {
+          "event": "UserPromptSubmit",
+          "turn": "80c275feea21592464fe606477f9e4391d6fead58b5a9109dda1e989abf51c61",
+          "agent": "e4c284581c7231411090da10364c898039ee7b5f79d38879af4f1c4318f55514",
+          "tool": null
+        },
+        {
+          "event": "PreToolUse",
+          "turn": "2377918fc28aae20c7d811019bb22c4db2cf316a8aaddaf19640f87e458158d2",
+          "agent": null,
+          "tool": "6d84427f398723742fb461a9b8fa68905366b17ec6ed06ebcd3b3ab820ee0990"
+        },
+        {
+          "event": "PreToolUse",
+          "turn": "80c275feea21592464fe606477f9e4391d6fead58b5a9109dda1e989abf51c61",
+          "agent": "e4c284581c7231411090da10364c898039ee7b5f79d38879af4f1c4318f55514",
+          "tool": "0996abdf1c88db9a6805cb17494851e8b318651fdd4046b7cc159836d47d91e0"
+        },
+        {
+          "event": "SubagentStop",
+          "turn": "80c275feea21592464fe606477f9e4391d6fead58b5a9109dda1e989abf51c61",
+          "agent": "e4c284581c7231411090da10364c898039ee7b5f79d38879af4f1c4318f55514",
+          "tool": null
+        },
+        {
+          "event": "Stop",
+          "turn": "2377918fc28aae20c7d811019bb22c4db2cf316a8aaddaf19640f87e458158d2",
+          "agent": null,
+          "tool": null
+        }
+      ],
+      "native_browser": "PASS",
+      "actual_files_verified": true,
+      "replay_sha256": "4ac1f3db68a05e70a7898182127dc73be629e5cc8bc434eb72efc641e12a08bf",
+      "html_sha256": "b72e6b444779cc01f3157bfe5b74146b828c2a584161f7c7fc6cb9e6e384abf0",
+      "model": "gpt-5.6-luna low",
+      "input_tokens": 18439,
+      "cached_input_tokens": 123530,
+      "output_tokens": 487,
+      "reasoning_tokens": 173
+    },
+    "deterministic_r3_tests": 52,
+    "rollback": "PASS",
+    "r3_bridge_sha256": "05a9c3f195f6c1bf14f185b02e31b5481654bc0523bc4f1716d61860916bde6b",
+    "r3_installer_sha256": "6b726e8e0e7c4410f2ae75ee2a095f5f999b460854547a31ee76be7cb037df13",
+    "r3_provenance_test_sha256": "ac9ed6be18c6d0e9078fe5cbd5e76fbbfc66a4975ee1871e689d7c58f165816c",
+    "patch_sha256": "ff068a91c5e24c65ff188b1c8d7f730ad3798d3281528486fc969cb3c5d22c81"
+  },
+  "limitations": "Native qualification is bounded to the three reviewed pilot contracts, not universal migration or model equivalence. Real Replay runs used model quota; Graphify and the synthetic providers did not."
+}
