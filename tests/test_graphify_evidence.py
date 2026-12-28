@@ -36,6 +36,10 @@ class GraphEvidence(unittest.TestCase):
         # Opt-in prepare preserves the JSON stdout contract.
         self.assertEqual(json.loads(stdout.getvalue())["status"],"AWAITING_APPROVAL")
         return adapter.read_json(self.work/"preflight.json")
+    def assert_graphify_report(self,evidence):
+        # The report renderer always writes UTF-8, including visual glyphs.
+        self.assertIn("Graphify structural evidence",(self.work/"report.html").read_text(encoding="utf-8"))
+        self.assertEqual(load_report(self.work)["graphify"]["comparison"],evidence["comparison"])
     def test_two_graphs_hash_bound_apply_rollback(self):
         p=self.prepare();e=p["plan"]["graphify_evidence"]
         self.assertEqual(e["comparison"]["mappings"][0]["status"],"OBSERVED_BOTH")
@@ -43,14 +47,23 @@ class GraphEvidence(unittest.TestCase):
         self.assertTrue(e["target"]["graph_sha256"])
         self.assertFalse(self.target.exists())
         self.assertFalse((self.work/"candidate").exists())
-        self.assertIn("Graphify structural evidence",(self.work/"report.html").read_text())
-        self.assertEqual(load_report(self.work)["graphify"]["comparison"],e["comparison"])
+        self.assert_graphify_report(e)
         with contextlib.redirect_stdout(io.StringIO()):
             workflow.apply(self.work,p["plan_sha256"])
             self.assertTrue(self.target.is_file())
             self.assertTrue(adapter.read_json(self.work/"implementation.json")["graphify_candidate_bytes_match"])
             self.assertEqual(load_report(self.work)["graphify"]["candidate_bytes_match"],True)
             workflow.rollback(self.work,p["plan_sha256"])
+        self.assertFalse(self.target.exists())
+    def test_report_utf8_with_legacy_cp1252_default(self):
+        # Reproduce Windows runner's default text encoding without changing the
+        # whole process locale. Explicit UTF-8 readers must remain unaffected.
+        read_text=pathlib.Path.read_text
+        def legacy_default(path,encoding=None,errors=None):
+            return read_text(path,encoding=encoding or "cp1252",errors=errors)
+        with patch.object(pathlib.Path,"read_text",legacy_default):
+            p=self.prepare()
+            self.assert_graphify_report(p["plan"]["graphify_evidence"])
         self.assertFalse(self.target.exists())
     def test_clean_environment_and_code_only_arguments(self):
         with patch.dict(os.environ,{"OPENAI_API_KEY":"synthetic-secret","GRAPHIFY_BACKEND":"openai","PYTHONPATH":"untrusted","HTTP_PROXY":"untrusted"}):
