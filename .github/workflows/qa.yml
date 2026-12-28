@@ -85,7 +85,10 @@ jobs:
 
 
   graphify-local-integration:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -94,15 +97,19 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install optional pinned Graphify into temporary venv
-        shell: bash
+        shell: pwsh
         run: |
-          python -m venv "$RUNNER_TEMP/cca-graphify"
-          "$RUNNER_TEMP/cca-graphify/bin/python" -m pip install --disable-pip-version-check graphifyy==0.9.136
+          $venv = Join-Path $env:RUNNER_TEMP 'cca-graphify'
+          python -m venv $venv
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $py = if ($IsWindows) { Join-Path $venv 'Scripts/python.exe' } else { Join-Path $venv 'bin/python' }
+          & $py -m pip install --disable-pip-version-check graphifyy==0.9.136
       - name: Real local graph extraction and workflow regression
-        shell: bash
+        shell: pwsh
         run: |
-          CCA_GRAPHIFY_TEST_PYTHON="$RUNNER_TEMP/cca-graphify/bin/python" python -B -m unittest discover -s tests -p 'test_graphify_evidence.py' -v
-
+          $venv = Join-Path $env:RUNNER_TEMP 'cca-graphify'
+          $env:CCA_GRAPHIFY_TEST_PYTHON = if ($IsWindows) { Join-Path $venv 'Scripts/python.exe' } else { Join-Path $venv 'bin/python' }
+          python -B -m unittest discover -s tests -p 'test_graphify_evidence.py' -v
 
   report-browser:
     runs-on: ubuntu-latest

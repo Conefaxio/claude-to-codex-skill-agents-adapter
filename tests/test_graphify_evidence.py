@@ -137,7 +137,7 @@ class GraphEvidence(unittest.TestCase):
     def test_network_and_process_guard_rejects_attempts_even_if_caught(self):
         # Exercise the actual embedded bootstrap with no third-party dependency.
         # Substitute an inert fake main before code executes; no real socket or child starts.
-        for event in ("socket.connect","subprocess.Popen"):
+        for event in ("socket.connect","socket.gethostname","subprocess.Popen"):
             code=("import importlib.metadata,runpy,sys\n"
                   "importlib.metadata.version=lambda _: '0.9.136'\n"
                   "def fake(*a,**kw):\n"

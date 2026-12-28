@@ -33,6 +33,11 @@ def guard(event, args):
             "os.startfile/2", "os.spawn"):
         blocked.append(event)
         raise PermissionError("CCA local extractor denied a network/process operation")
+# On CPython Windows platform.system() otherwise calls socket.gethostname()
+# through platform.uname(). Report the known OS without querying host identity.
+if sys.platform == "win32":
+    import platform
+    platform.system = lambda: "Windows"
 sys.addaudithook(guard)
 sys.argv = ["graphify", *sys.argv[1:]]
 try:
