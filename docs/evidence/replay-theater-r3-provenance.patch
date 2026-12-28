@@ -1,0 +1,66 @@
+--- a/pilot/hooks/bridge.mjs
++++ b/pilot/hooks/bridge.mjs
+@@ -45,11 +45,30 @@
+ }
+ export function handle(s,e,root,allow){
+  const name=e.hook_event_name; // native hook fields; never use transcript_path
+- if(name==='SessionStart'&&['startup','clear','fork'].includes(e.source))return empty();
++ if(name==='SessionStart'&&['startup','clear','fork'].includes(e.source))s=empty();
++ // Bounded, privacy-preserving lifecycle evidence. Only opaque identifiers, never prompt text.
++ const ref=v=>typeof v==='string'&&v.length>0&&v.length<=256?hash(v):null;
++ const turnRef=ref(e.turn_id), agentRef=ref(e.agent_id);
++ s.lifecycle??=[];if(s.lifecycle.length<128)s.lifecycle.push({event:name,turn:turnRef,agent:agentRef,tool:ref(e.tool_use_id)});
++ s.workerStarts??=[];s.workerPromptProof??=[];
++ if(name==='SessionStart')return s;
++ if(name==='SubagentStart'){
++  if(s.active&&turnRef&&agentRef&&e.turn_id!==s.turn&&!s.workerStarts.some(x=>x.turn===turnRef))
++   s.workerStarts.push({turn:turnRef,agent:agentRef});
++  return s;
++ }
++ if(name==='SubagentStop'){
++  // A warning can be resolved only by matching native start/stop of the same worker and turn.
++  if(s.active&&turnRef&&agentRef&&e.turn_id!==s.turn&&s.workerStarts.some(x=>x.turn===turnRef&&x.agent===agentRef)){
++   const found=s.gaps.filter(x=>x.kind==='PROMPT_WHILE_ACTIVE'&&x.turn_ref===turnRef);
++   if(found.length){s.workerPromptProof.push({turn:turnRef,agent:agentRef,prompts:found.length});s.gaps=s.gaps.filter(x=>!(x.kind==='PROMPT_WHILE_ACTIVE'&&x.turn_ref===turnRef));}
++  }
++  return s;
++ }
+  if(name==='UserPromptSubmit'){
+   // A user prompt is the main-turn boundary; an additional prompt while active must not discard observed edits.
+   if(!s.active){reduce(s,{kind:'start',turn:e.turn_id});s.active=true;s.observedTurns=[];}
+-  else if(e.turn_id&&s.turn&&e.turn_id!==s.turn)s.gaps.push({kind:'PROMPT_WHILE_ACTIVE'});
++  else if(e.turn_id&&s.turn&&e.turn_id!==s.turn)s.gaps.push({kind:'PROMPT_WHILE_ACTIVE',turn_ref:turnRef});
+   return s;
+  }
+  if(name==='PreToolUse'&&e.tool_name==='apply_patch'){
+--- a/pilot/prepare_hooks.py
++++ b/pilot/prepare_hooks.py
+@@ -28,10 +28,10 @@
+ if config.exists() or receipt.exists():raise SystemExit('Existing installation; no overwrite')
+ argv=[node,str(here/'hooks'/'codex-hook.mjs'),str(config)]
+ cmd=shlex.join(argv) if os.name!='nt' else '& '+' '.join("'"+s.replace("'","''")+"'" for s in argv)
+-for event in ('SessionStart','UserPromptSubmit','PreToolUse','Stop'):
++for event in ('SessionStart','UserPromptSubmit','PreToolUse','Stop','SubagentStart','SubagentStop'):
+  groups=hooks.setdefault(event,[])
+  if not isinstance(groups,list):raise SystemExit('Unknown hook group schema')
+- g={'hooks':[{'type':'command','command':cmd,'timeout':10,'statusMessage':'Replay Theater local'}]}
++ g={'hooks':[{'type':'command','command':cmd,'timeout':10,'statusMessage':'Replay Theater R3 diagnostic'}]}
+  if event=='PreToolUse':g['matcher']='^apply_patch$'
+  groups.append(g)
+ installed=(json.dumps(existing,indent=2)+'\n').encode();cfg={'root':str(root),'allow':sorted(set(a.allow))}
+--- /dev/null
++++ b/pilot/tests/worker-provenance.mjs
+@@ -0,0 +1,13 @@
++import assert from 'node:assert/strict';
++import {empty,handle,hash} from '../hooks/bridge.mjs';
++const root=process.cwd(),allow=['src'];
++const emit=(s,event,turn,agent)=>handle(s,{hook_event_name:event,turn_id:turn,agent_id:agent,prompt:'NO_PRIVATE_PAYLOAD_CAPTURE'},root,allow);
++function init(){let s=empty();emit(s,'UserPromptSubmit','main');return s;}
++let s=init();emit(s,'SubagentStart','worker','x');emit(s,'UserPromptSubmit','worker');assert.equal(s.gaps.length,1);emit(s,'SubagentStop','worker','x');assert.equal(s.gaps.length,0);assert.equal(s.workerPromptProof[0].turn,hash('worker'));console.log('PASS same worker/turn start-stop');
++s=init();emit(s,'UserPromptSubmit','worker');emit(s,'SubagentStart','worker','x');emit(s,'SubagentStop','worker','x');assert.equal(s.gaps.length,0);console.log('PASS prompt observed before correlated start');
++s=init();emit(s,'SubagentStart','worker','x');emit(s,'UserPromptSubmit','worker');emit(s,'SubagentStop','worker','y');assert.equal(s.gaps.length,1);console.log('PASS mismatched agent stays gap');
++s=init();emit(s,'SubagentStart','main','x');emit(s,'UserPromptSubmit','worker');emit(s,'SubagentStop','worker','x');assert.equal(s.gaps.length,1);console.log('PASS parent turn is not proof');
++s=init();emit(s,'SubagentStart','worker','x');emit(s,'UserPromptSubmit','other');emit(s,'UserPromptSubmit','worker');emit(s,'SubagentStop','worker','x');assert.equal(s.gaps.length,1);assert.equal(s.gaps[0].turn_ref,hash('other'));console.log('PASS unrelated overlapping prompt retained');
++s=init();emit(s,'SubagentStart','worker','x');emit(s,'UserPromptSubmit','worker');emit(s,'Stop','main');emit(s,'SubagentStop','worker','x');assert.equal(s.gaps.length,1);console.log('PASS late evidence cannot rewrite completed replay');
++assert(!JSON.stringify(s).includes('NO_PRIVATE_PAYLOAD_CAPTURE'));assert(!JSON.stringify(s.lifecycle).includes('worker'));console.log('PASS metadata only');
++console.log('TOTAL 7 PASS');

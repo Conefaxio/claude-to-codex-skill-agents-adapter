@@ -1,10 +1,10 @@
-# Release notes — CCA v0.1.0-alpha.5
-Public experimental alpha. New primary CLI: ctc (alias codex-transfer), installable globally with npm from the tagged GitHub source.
+# Release notes — CCA v0.1.0-alpha.6
 
-- List, initialize, convert a single skill, batch convert, project and parent-relative scope, and a read-only preview.
-- Creates Codex-native SKILL.md discovery metadata plus AGENTS.md; preserves original YAML and instructions, copies supporting resources without executing scripts, and relocates explicitly titled verbose agent sections without discarding rules.
-- Enforces a 32768-byte UTF-8 AGENTS.md budget. The Cloud mode keeps the complete body in numbered reference parts when needed and creates a local Agent Plugins 1.0.0-format package directory. No live Cloud upload or arbitrary skill runtime parity is claimed.
-- No runtime npm dependencies. Windows, Linux and macOS CLI and isolated npm installation smoke checks run in CI; see the exact release commit.
-- Includes the existing CCA Compatibility Check Action, local approval/rollback workflow, new deterministic CLI regression tests and a 10-second synthetic demo recorded from actual commands.
+Experimental alpha prerelease.
 
-Independent project, Apache-2.0 for CCA code; source licenses remain applicable. Cursor runtime and Cloud deployment are not certified.
+- Optional Graphify 0.9.136 code-only structural comparison, isolated Python environment, zero model tokens, source/candidate sealing and explicit mapping evidence. Never interprets graph counts as functional parity.
+- Glass-style responsive migration journey: Analyze, Approve, Build, Static QA, Install, Native QA. Sealed snapshots distinguish recorded, pending, blocked, rollback and native review. Local read-only report; approval remains in Codex.
+- Real Graphify Windows compatibility regression and Chromium UI coverage; existing CTC CLI, installer and Marketplace compatibility check remain supported.
+- Three bounded Windows native pilots requalified: Replay Theater (assisted R3), Claude Clock (assisted R3), Explanatory Output Style (automatic). See docs/evidence/graphify-native-windows-pilots.md.
+
+Not universal conversion; native Cloud and Cursor runtime remain unqualified, and unclassified capabilities fail closed. Independent project, Apache-2.0 for CCA code; original third-party licenses apply.

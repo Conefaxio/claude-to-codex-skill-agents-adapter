@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """URL-to-plan-to-approved-candidate workflow; public GitHub HTTPS only."""
 from __future__ import annotations
-import argparse, json, os, pathlib, re, subprocess, sys, urllib.parse
+import argparse, contextlib, io, json, os, pathlib, re, subprocess, sys, urllib.parse
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
-import adapter, install
-RELEASE="0.1.0-alpha.5"
+import adapter, install, graphify_evidence
+RELEASE="0.1.0-alpha.6"
 HERE=pathlib.Path(__file__).resolve().parent
 
 def parse_url(url):
@@ -71,7 +71,7 @@ def snapshot(url,work):
     return src,commit,remote,scope
 
 def sha_or_none(p):return adapter.sha(p.read_bytes()) if p.exists() else None
-def code_hashes():return {p.name:adapter.sha(p.read_bytes()) for p in (HERE/"workflow.py",HERE/"adapter.py",HERE/"install.py",HERE/"report_data.py",HERE/"render_report.py")}
+def code_hashes():return {p.name:adapter.sha(p.read_bytes()) for p in (HERE/"workflow.py",HERE/"adapter.py",HERE/"install.py",HERE/"report_data.py",HERE/"render_report.py",HERE/"graphify_evidence.py")}
 def make_report(work,name):
     from render_report import render
     target=work/name
@@ -84,13 +84,16 @@ def pathcheck(project,work):
     if project==pathlib.Path.home().resolve() or project==pathlib.Path(project.anchor):raise ValueError("require a project distinct from home/root")
     if not project.is_dir():raise ValueError("project must exist")
     return project,work.resolve()
-def prepare(url,project,work):
+def prepare(url,project,work,graphify_python=None):
     project,work=pathcheck(project,work)
     if work.exists():raise ValueError("work directory already exists")
     if work==project or project.is_relative_to(work):raise ValueError("work must be separate from project root")
     work.mkdir(parents=True)
+    source_graph=None
     try:
         src,commit,remote,scope=snapshot(url,work)
+        if graphify_python is not None:
+            source_graph=graphify_evidence.capture(src,work/"graphify-source",adapter.inventory(src),graphify_python)
         analysis=adapter.analyze(src)
         _,config,_,receipt=install.paths(project)
         if receipt.exists():raise ValueError("existing installation receipt")
@@ -100,12 +103,26 @@ def prepare(url,project,work):
           "permissions":["create candidate and QA evidence in work","merge project .codex/hooks.json and create receipt if approved","review/trust only generated hooks through native Codex UI if approved"],
           "gaps":["automatic static subset only","native delivery must be separately observed; no identical LLM response guarantee"],
           "rollback":"restore original hooks bytes only if unchanged since install"}
+        if source_graph is not None:
+            # Deterministic preview only: no source execution or project changes.
+            preview=work/"graphify-candidate-preview"
+            with contextlib.redirect_stdout(io.StringIO()):adapter.build(src,preview,plan["analysis_sha256"])
+            preview_files=adapter.inventory(preview)
+            generated={p:h for p,h in preview_files.items() if not p.startswith("upstream/")}
+            target_graph=graphify_evidence.capture(preview,work/"graphify-target",generated,graphify_python)
+            mappings=[{"id":r["id"],"source":r["source"],"target":r["id"]+".py"} for r in analysis["handlers"]]
+            comparison=graphify_evidence.compare(source_graph,target_graph,mappings)
+            plan["graphify_evidence"]={"source":source_graph,"target":target_graph,"comparison":comparison,"preview_manifest":preview_files}
+            plan["permissions"].append("use local Graphify code-only AST on isolated source and generated preview; no remote provider or hook installation")
+            plan["gaps"].append("Graphify observations are structural, not functional parity; docs and manifests are separately inventoried.")
         digest=adapter.sha(adapter.encoded(plan))
         (work/"preflight.json").write_bytes(adapter.encoded({"plan":plan,"plan_sha256":digest}))
         report=make_report(work,"report.html")
-        print(json.dumps({"status":"AWAITING_APPROVAL","commit":commit,"scope":scope,"plugin":analysis["plugin"],"handler_coverage":analysis["estimated_handler_coverage"],"project":str(project),"permissions":plan["permissions"],"gaps":plan["gaps"],"plan_sha256":digest,"report":report},indent=2))
-    except (ValueError,TypeError,KeyError,OSError) as e:
-        (work/"blocked.json").write_bytes(adapter.encoded({"status":"BLOCKED","reason":str(e),"action":"Assisted analysis required; no hook applied"}))
+        print(json.dumps({"status":"AWAITING_APPROVAL","commit":commit,"scope":scope,"plugin":analysis["plugin"],"handler_coverage":analysis["estimated_handler_coverage"],"project":str(project),"permissions":plan["permissions"],"gaps":plan["gaps"],"plan_sha256":digest,"report":report,**({"graphify_evidence":plan["graphify_evidence"]["comparison"]} if "graphify_evidence" in plan else {})},indent=2))
+    except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as e:
+        blocked={"status":"BLOCKED","reason":str(e),"action":"Assisted analysis required; no hook applied"}
+        if source_graph is not None:blocked["graphify_source"]=source_graph
+        (work/"blocked.json").write_bytes(adapter.encoded(blocked))
         if not (work/"preflight.json").exists():make_report(work,"report-blocked.html")
         raise
 
@@ -122,7 +139,15 @@ def apply(work,approved):
     if sha_or_none(config)!=plan["existing_hooks_sha256"] or receipt.exists():raise ValueError("target changed after approval")
     src=work/"source";candidate=work/"candidate"
     if adapter.analyze(src)!=plan["analysis"]:raise ValueError("source changed after approval")
+    evidence=plan.get("graphify_evidence")
+    if evidence is not None:
+        graphify_evidence.verify(work/"graphify-source",evidence["source"])
+        graphify_evidence.verify(work/"graphify-target",evidence["target"])
+        if adapter.inventory(src)!=evidence["source"]["input_manifest"]:
+            raise ValueError("Graphify source evidence stale")
     adapter.build(src,candidate,plan["analysis_sha256"])
+    if evidence is not None and adapter.inventory(candidate)!=evidence["preview_manifest"]:
+        raise ValueError("generated candidate differs from Graphify preview")
     # Validate each generated script against the pinned plan, never upstream code.
     results=[]
     for row in plan["analysis"]["handlers"]:
@@ -132,7 +157,10 @@ def apply(work,approved):
         results.append({"id":row["id"],"expected_sha256":adapter.sha(adapter.encoded(row["output"])),"actual_sha256":adapter.sha(adapter.encoded(val)),"status":"PASS"})
     nested,nested_sha,original,new=install.create_plan(candidate,project)
     if nested["original_sha256"]!=plan["existing_hooks_sha256"]:raise ValueError("target changed")
-    (work/"implementation.json").write_bytes(adapter.encoded({"outer_sha256":approved,"install_sha256":nested_sha,"tests":results,"status":"CANDIDATE_QA_PASS_PENDING_NATIVE"}))
+    implementation={"outer_sha256":approved,"install_sha256":nested_sha,"tests":results,"status":"CANDIDATE_QA_PASS_PENDING_NATIVE"}
+    if evidence is not None:
+        implementation["graphify_candidate_bytes_match"]=True
+    (work/"implementation.json").write_bytes(adapter.encoded(implementation))
     proc=subprocess.run([sys.executable,"-I","-B",str(HERE/"install.py"),str(candidate),str(project),"--apply","--approve-sha",nested_sha],capture_output=True,text=True,timeout=10)
     if proc.returncode:raise ValueError("installation blocked; review receipt and logs")
     report=make_report(work,"report-implementation.html")
@@ -150,12 +178,12 @@ def rollback(work,approved):
     print("ROLLBACK_PASS")
 def main():
     p=argparse.ArgumentParser();sub=p.add_subparsers(dest="action",required=True)
-    a=sub.add_parser("prepare");a.add_argument("url");a.add_argument("project",type=pathlib.Path);a.add_argument("work",type=pathlib.Path)
+    a=sub.add_parser("prepare");a.add_argument("url");a.add_argument("project",type=pathlib.Path);a.add_argument("work",type=pathlib.Path);a.add_argument("--graphify-python",type=pathlib.Path,help="opt in to a trusted Graphify 0.9.136 virtual-environment Python")
     for name in ("apply","rollback"):
         a=sub.add_parser(name);a.add_argument("work",type=pathlib.Path);a.add_argument("--approve-sha",required=True)
     x=p.parse_args()
     try:
-        if x.action=="prepare":prepare(x.url,x.project,x.work)
+        if x.action=="prepare":prepare(x.url,x.project,x.work,x.graphify_python)
         elif x.action=="apply":apply(x.work,x.approve_sha)
         else:rollback(x.work,x.approve_sha)
     except (ValueError,TypeError,KeyError,OSError,subprocess.SubprocessError) as e:print("BLOCKED:",str(e),file=sys.stderr);return 2

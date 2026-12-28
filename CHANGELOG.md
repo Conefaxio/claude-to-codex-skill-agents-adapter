@@ -1,4 +1,12 @@
 # Changelog
+
+## 0.1.0-alpha.6 (2026-12-28, experimental prerelease)
+
+- Add optional offline Graphify structural evidence, with pinned source/candidate checks and no model extraction.
+- Add glass migration report with six evidence-backed stations, blur transitions and reduced-motion support.
+- Preserve Windows privacy guard while avoiding host identity lookup. Add real Windows Graphify and responsive Chromium QA.
+- Requalify the three original pilots on Windows, including Replay R3 worker provenance; preserve the assisted/automatic distinction.
+
 ## 0.1.0-alpha.5 (2026-12-26, public alpha prerelease)
 - Added globally installable ctc and codex-transfer command, preserving source documents and hierarchy without executing code.
 - Added local Cloud package output, validated manifest schema and fail-closed UTF-8 instruction budget.

@@ -5,7 +5,7 @@
 [![QA](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/workflows/qa.yml/badge.svg)](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/actions/workflows/qa.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 [Download the prerelease](https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter/releases) · [Release status](RELEASE-STATUS.md) · [Security](SECURITY.md)
-**0.1.0-alpha.5 | Public alpha prerelease** · Windows / Linux / macOS · independent project (not affiliated with Anthropic or OpenAI)
+**0.1.0-alpha.6 | Experimental alpha prerelease** · Windows / Linux / macOS · independent project (not affiliated with Anthropic or OpenAI)
 
 A guarded migration workflow for Claude Code extensions. It separates analysis, a hash-pinned acceptance contract, construction, explicit permission, runtime testing and rollback. It aims for observable parity, not a universal code translator or guaranteed identical model output.
 
@@ -14,7 +14,7 @@ A guarded migration workflow for Claude Code extensions. It separates analysis, 
 Install globally from the versioned GitHub source (Node.js 18+; no runtime npm dependencies):
 
 ~~~bash
-npm install -g git+https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter.git#v0.1.0-alpha.5
+npm install -g git+https://github.com/Conefaxio/claude-to-codex-skill-agents-adapter.git#v0.1.0-alpha.6
 ctc --version
 ctc list
 ctc convert my-skill --dry-run
@@ -36,6 +36,37 @@ codex-transfer list
 ![Agent Plugins 1.0.0 manifest schema validated](https://img.shields.io/badge/Agent%20Plugins%201.0.0-manifest%20schema%20validated-brightgreen) ![Claude Code to Codex, Cursor package target](https://img.shields.io/badge/Claude%20Code%20%E2%86%92%20Codex-Cursor%20package%20target-blue)
 
 ![Synthetic ctc convert demonstration](docs/demo-ctc.gif)
+
+## Experimental Graphify integration (feature branch; not in the published alpha)
+
+[Graphify](https://github.com/Graphify-Labs/graphify) can add local, traceable code-structure evidence to the existing acceptance plan. CCA compares the exact Claude source with a deterministic Codex candidate preview **before** approval; it never compares graph sizes as a substitute for parity.
+
+- Opt in explicitly. CCA still works without Graphify; no installation is triggered automatically.
+- Graphify 0.9.136 requires Python 3.11.5 or newer (below 3.15). Install only into a trusted isolated environment after authorizing this dependency, not a source checkout.
+- Run the usual CCA workflow with an absolute path to that environment's interpreter. The graph-enabled path fails closed on missing, malformed or stale evidence. It retains the existing literal-output tests, native review and rollback.
+
+```bash
+# Optional, after approval of the dependency installation:
+python -m venv /absolute/path/cca-graphify-venv
+/absolute/path/cca-graphify-venv/bin/python -m pip install graphifyy==0.9.136
+# Windows: use the venv's Scripts/python.exe instead of bin/python.
+python -I -B claude-to-codex-adapter-cca/scripts/workflow.py prepare \
+  <public-pinned-GitHub-URL> <existing-project> <new-work-directory> \
+  --graphify-python /absolute/path/cca-graphify-venv/bin/python
+```
+
+The [Windows native requalification report](docs/evidence/graphify-native-windows-pilots.md) documents all three bounded pilots, including the Replay R3 worker provenance fix. The local HTML report now presents source/preview node and edge counts, hashes, explicit source-to-target mappings, graph-observation gaps and separate component review items. Raw code-only graphs are retained under `graphify-source/output/graphify-out/graph.json` and `graphify-target/output/graphify-out/graph.json`; use them to investigate exact relationships with the local Graphify query tools; consult the pinned upstream documentation for syntax. The preflight seals each graph and its input files; the apply step checks those seals and verifies that the generated candidate is byte-identical to the preview before any project installation.
+
+For assisted migrations, use the same evidence engine directly on explicitly selected local source and target scopes (200 files / 10 MB maximum each):
+```bash
+python -I -B claude-to-codex-adapter-cca/scripts/graphify_evidence.py inspect \
+  <source> <new-output-directory> --graphify-python <absolute-venv-python>
+python -I -B claude-to-codex-adapter-cca/scripts/graphify_evidence.py compare \
+  <source> <target> <mapping.json> <new-output-directory> --graphify-python <absolute-venv-python>
+```
+The mapping JSON is a list of explicit file relationships, e.g. `[{"id":"H001","source":"hooks/handler.sh","target":"hooks/H001.py"}]`. Cross-file relations absent from the target graph are review leads, not proof of lost behavior. Neither command executes or installs source files.
+
+Only an allowlisted subset of code bytes is copied into isolated extraction directories. Documentation, configurations, manifests and other excluded files remain visible in the separately hashed inventory; semantic document extraction is intentionally disabled. Graphify runs with `GRAPHIFY_BACKEND=none`, no inherited provider credentials, code-only mode, and Python audit guards against sockets and child processes. This is a defense-in-depth process guard, not an OS sandbox for hostile installed packages. Both graph token counters must be zero. Unsupported Claude functionality stays blocked. Graphify provides structural context; it does not certify native lifecycle, arbitrary skills/agents, functional equivalence, or token savings in a real Codex session.
 
 ## Automatic support in this Alpha
 - Claude plugin manifests with a strictly classified source tree, license file and `hooks/hooks.json`.
@@ -66,7 +97,7 @@ After installation, start Codex in the project you want to adapt into and say:
 
 > Use $claude-to-codex-adapter-cca to adapt https://github.com/owner/repository to Codex.
 
-The skill performs source pinning, an English visual compatibility report, one implementation approval, conversion, verification and rollback preparation. CCA has its own native skill name, logo, and agent-profile names; adapted resources retain their original names. The local dashboard is a read-only report generated at every state, not a separate install or authority surface. You should not need to run the plumbing commands yourself. Codex may require a specific native project/hook trust review; this cannot be bypassed and is disclosed before approval.
+The skill performs source pinning, an English visual compatibility report, one implementation approval, conversion, verification and rollback preparation. CCA has its own native skill name, logo, and agent-profile names; adapted resources retain their original names. The local dashboard is a read-only report generated at every state, not a separate install or authority surface. Its glass-style journey shows six evidence-backed stations (Analyze, Approve, Build, Static QA, Install, Native QA), with explicit blocked, pending and rollback states. Select a station to inspect its recorded evidence; opening a new report updates the snapshot. The dashboard never simulates completion or grants approval. You should not need to run the plumbing commands yourself. Codex may require a specific native project/hook trust review; this cannot be bypassed and is disclosed before approval.
 The automatic path supports public GitHub HTTPS repository URLs (or commit-pinned tree URLs for a plugin directory). Unsupported repositories trigger a gap report and assisted planning, not a false success. An authorized local checkout remains supported. No claim of identical LLM behavior.
 
 ## Install the skill (project scope)
@@ -130,7 +161,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: Conefaxio/claude-to-codex-skill-agents-adapter@v0.1.0-alpha.5
+      - uses: Conefaxio/claude-to-codex-skill-agents-adapter@v0.1.0-alpha.6
         id: cca
         with:
           source-dir: .

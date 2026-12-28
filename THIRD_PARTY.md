@@ -1,3 +1,5 @@
 # Third-party notices
 Qualification fixture: Anthropic, Explanatory Output Style 1.0.1, Apache-2.0; source pinned at c9308d8f85c0dd11919e9c9620743e5246980241, path plugins/explanatory-output-style. Generated handler is a mechanical conversion; original files and license retained if distributed alongside fixture. 
 Earlier assisted experiments, not bundled in this release candidate: Replay Theater (Anthropic DevRel, Apache-2.0), Claude Clock (adrianR84, MIT). No affiliation or endorsement implied. Names are used to identify compatibility targets.
+
+Optional external tool (not bundled): [Graphify](https://github.com/Graphify-Labs/graphify), package graphifyy 0.9.136, reviewed upstream commit 422a14e288d63f53c623c2fa937d54a068842e7a. Copyright 2026 Safi Shamsi and the Graphify contributors. Apache-2.0; some earlier contributions remain under MIT (see upstream LICENSE, LICENSE-MIT and NOTICE). CCA uses its public CLI and graph output; no upstream code is copied into CCA. No affiliation or endorsement implied.
