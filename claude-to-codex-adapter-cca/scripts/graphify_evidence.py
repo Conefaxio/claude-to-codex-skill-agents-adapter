@@ -64,9 +64,9 @@ def component_inventory(files):
         if p.name == "SKILL.md" or "skills" in parts: kind = "skill"
         elif "agents" in parts: kind = "agent"
         elif "commands" in parts: kind = "command"
-        elif "hooks" in parts or p.name == "hooks.json": kind = "hook"
+        elif "hooks" in parts or "hooks-handlers" in parts or p.name == "hooks.json": kind = "hook"
         elif p.name == ".mcp.json": kind = "MCP configuration"
-        elif p.name in {"plugin.json", "settings.json", "settings.local.json"}: kind = "plugin/settings"
+        elif p.name in {"plugin.json", "marketplace.json", "settings.json", "settings.local.json"}: kind = "plugin/settings"
         elif p.name in {"package.json", "requirements.txt", "pyproject.toml"}: kind = "dependency manifest"
         elif p.name in {"CLAUDE.md", "AGENTS.md"}: kind = "instructions"
         if kind: rows.append({"path": rel, "kind": kind, "sha256": files[rel]})

@@ -104,6 +104,10 @@ class GraphEvidence(unittest.TestCase):
         self.assertEqual(load_report(self.work)["status"],"BLOCKED")
         self.assertIn("graphify",load_report(self.work))
         self.assertFalse((self.work/"preflight.json").exists());self.assertFalse(self.target.exists())
+    def test_component_inventory_tracks_marketplace_handler_and_client_metadata(self):
+        files={p:"synthetic" for p in (".claude-plugin/marketplace.json","hooks-handlers/session-start.sh",".mcp.json","skills/example/SKILL.md","agents/reviewer.md")}
+        by_path={r["path"]:r["kind"] for r in g.component_inventory(files)}
+        self.assertEqual(by_path,{".claude-plugin/marketplace.json":"plugin/settings","hooks-handlers/session-start.sh":"hook",".mcp.json":"MCP configuration","skills/example/SKILL.md":"skill","agents/reviewer.md":"agent"})
     def test_reject_invalid_graph_provenance_or_tokens(self):
         corpus={"a.py":"x"}
         for change in ({"input_tokens":1},{"nodes":[{"id":"1","source_file":"../secret"}]},

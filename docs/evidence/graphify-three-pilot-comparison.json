@@ -1,0 +1,602 @@
+{
+  "format": "CCA_GRAPHIFY_PILOT_COMPARISON_V1",
+  "functional_test_total": {
+    "native_codex_executions": 0,
+    "pass": 94,
+    "total": 94
+  },
+  "graphify_version": "0.9.136",
+  "pilots": [
+    {
+      "automatic_preflight": {
+        "no_install": true,
+        "reason": "license missing",
+        "same_source_graph": true,
+        "status": "BLOCKED"
+      },
+      "graphify": {
+        "comparison": {
+          "mapped_source_files": [
+            "hooks/hooks.json",
+            "hooks/replay-theater.mjs"
+          ],
+          "mappings": [
+            {
+              "id": "RT-engine",
+              "source": "hooks/replay-theater.mjs",
+              "source_sha256": "66f6a9591a5c354391db1bd0d5182bbecd1274bc3d91751d0794c779bf4209aa",
+              "status": "OBSERVED_BOTH",
+              "target": "pilot/hooks/engine.mjs",
+              "target_sha256": "df588d7f7036bca01d6ce44a217222a171738d7e59c2144a7c6e8a3b64e4fff2"
+            },
+            {
+              "id": "RT-bridge",
+              "source": "hooks/replay-theater.mjs",
+              "source_sha256": "66f6a9591a5c354391db1bd0d5182bbecd1274bc3d91751d0794c779bf4209aa",
+              "status": "OBSERVED_BOTH",
+              "target": "pilot/hooks/bridge.mjs",
+              "target_sha256": "75512377c48b750009e9799a47b4769a1e9b817ea41616f8978520e2ddbde740"
+            },
+            {
+              "id": "RT-runtime",
+              "source": "hooks/replay-theater.mjs",
+              "source_sha256": "66f6a9591a5c354391db1bd0d5182bbecd1274bc3d91751d0794c779bf4209aa",
+              "status": "OBSERVED_BOTH",
+              "target": "pilot/hooks/codex-hook.mjs",
+              "target_sha256": "826a786c30c65bb3fb32a6fdaa5c0f4c2d6359e723b1b67d97ab151e02e0e673"
+            },
+            {
+              "id": "RT-install",
+              "source": "hooks/hooks.json",
+              "source_sha256": "2ed2d30c67873e39e903329968d80a5e10dee6a454154ae510fd8942275f5f33",
+              "status": "UNOBSERVED",
+              "target": "pilot/prepare_hooks.py",
+              "target_sha256": "b7fa1ede7da8077349673d2607d1226e806a766b8d1ed1dd7863f2446efae951"
+            }
+          ],
+          "source_cross_file_relations": [],
+          "unmapped_source_code": [],
+          "unmapped_source_components": [
+            {
+              "kind": "plugin/settings",
+              "path": ".claude-plugin/plugin.json",
+              "sha256": "a03e0733ae37089e6137f3dbecdd4ce1b3a353fe17a6963e60bc3baf86b75adc"
+            }
+          ],
+          "unmapped_target_code": [],
+          "warning": "Graph evidence is structural only, never proof of functional equivalence."
+        },
+        "source": {
+          "components": [
+            {
+              "kind": "plugin/settings",
+              "path": ".claude-plugin/plugin.json",
+              "sha256": "a03e0733ae37089e6137f3dbecdd4ce1b3a353fe17a6963e60bc3baf86b75adc"
+            },
+            {
+              "kind": "hook",
+              "path": "hooks/hooks.json",
+              "sha256": "2ed2d30c67873e39e903329968d80a5e10dee6a454154ae510fd8942275f5f33"
+            },
+            {
+              "kind": "hook",
+              "path": "hooks/replay-theater.mjs",
+              "sha256": "66f6a9591a5c354391db1bd0d5182bbecd1274bc3d91751d0794c779bf4209aa"
+            }
+          ],
+          "corpus_manifest": {
+            "hooks/replay-theater.mjs": "66f6a9591a5c354391db1bd0d5182bbecd1274bc3d91751d0794c779bf4209aa"
+          },
+          "cross_file_edges": [],
+          "edge_confidence": {
+            "AMBIGUOUS": 0,
+            "EXTRACTED": 21,
+            "INFERRED": 0,
+            "OTHER": 0
+          },
+          "edges": 21,
+          "engine": "Graphify",
+          "graph_sha256": "9c33c26aa79de21e12d284c6fdb8ee09c649f377f608a236b836b483eb2ac605",
+          "input_manifest": {
+            ".claude-plugin/plugin.json": "a03e0733ae37089e6137f3dbecdd4ce1b3a353fe17a6963e60bc3baf86b75adc",
+            ".gitignore": "7ee60622a75e861f05fbaf97d29a1dbf78d3938dc8ecc4ef8a51c9533b5be6fd",
+            "README.md": "ab22c42c210d8fb46fe92452df89130fc9f637b7d830d5abb89d5e39381331a7",
+            "hooks/hooks.json": "2ed2d30c67873e39e903329968d80a5e10dee6a454154ae510fd8942275f5f33",
+            "hooks/replay-theater.mjs": "66f6a9591a5c354391db1bd0d5182bbecd1274bc3d91751d0794c779bf4209aa",
+            "screenshots/replay-theater-80-columns.png": "148811e0dbeb257f5dddc5c0d3a1a90bda7a1bb4a36c224235ccade40acb7399",
+            "screenshots/replay-theater-hint.png": "53cb6ab5f6a8c6640070e225fc7d8edc8f268f3a2c8bd378bca2611e3a29d72e",
+            "screenshots/replay-theater-pane.png": "7e832e4d230cebc00837e9a83c89d3a774dc26aceb22d6f01de319bf1522e066",
+            "screenshots/replay-theater-write.png": "aa41af2b35c4cae1d676dd7b2c109ca5c29342f66c174f6ec9ffdf615250668f"
+          },
+          "input_tokens": 0,
+          "mode": "code-only AST; no LLM, no clustering",
+          "nodes": 13,
+          "not_submitted_to_graphify": [
+            ".claude-plugin/plugin.json",
+            ".gitignore",
+            "README.md",
+            "hooks/hooks.json",
+            "screenshots/replay-theater-80-columns.png",
+            "screenshots/replay-theater-hint.png",
+            "screenshots/replay-theater-pane.png",
+            "screenshots/replay-theater-write.png"
+          ],
+          "observed_files": [
+            "hooks/replay-theater.mjs"
+          ],
+          "output_tokens": 0,
+          "unobserved_code_files": [],
+          "upstream": "https://github.com/Graphify-Labs/graphify",
+          "version": "0.9.136"
+        },
+        "target": {
+          "components": [
+            {
+              "kind": "hook",
+              "path": "pilot/hooks/bridge.mjs",
+              "sha256": "75512377c48b750009e9799a47b4769a1e9b817ea41616f8978520e2ddbde740"
+            },
+            {
+              "kind": "hook",
+              "path": "pilot/hooks/codex-hook.mjs",
+              "sha256": "826a786c30c65bb3fb32a6fdaa5c0f4c2d6359e723b1b67d97ab151e02e0e673"
+            },
+            {
+              "kind": "hook",
+              "path": "pilot/hooks/engine.mjs",
+              "sha256": "df588d7f7036bca01d6ce44a217222a171738d7e59c2144a7c6e8a3b64e4fff2"
+            },
+            {
+              "kind": "skill",
+              "path": "replay-theater-codex/SKILL.md",
+              "sha256": "1f05cb1159aa361071c803a9b61aa1a7b1edd8bc9f0fea406ee7e37761cfd9b9"
+            }
+          ],
+          "corpus_manifest": {
+            "pilot/hooks/bridge.mjs": "75512377c48b750009e9799a47b4769a1e9b817ea41616f8978520e2ddbde740",
+            "pilot/hooks/codex-hook.mjs": "826a786c30c65bb3fb32a6fdaa5c0f4c2d6359e723b1b67d97ab151e02e0e673",
+            "pilot/hooks/engine.mjs": "df588d7f7036bca01d6ce44a217222a171738d7e59c2144a7c6e8a3b64e4fff2",
+            "pilot/prepare_hooks.py": "b7fa1ede7da8077349673d2607d1226e806a766b8d1ed1dd7863f2446efae951"
+          },
+          "cross_file_edges": [
+            {
+              "confidence": "EXTRACTED",
+              "from": "pilot/hooks/bridge.mjs",
+              "relation": "calls",
+              "source_file": "pilot/hooks/bridge.mjs",
+              "to": "pilot/hooks/engine.mjs"
+            },
+            {
+              "confidence": "EXTRACTED",
+              "from": "pilot/hooks/bridge.mjs",
+              "relation": "imports",
+              "source_file": "pilot/hooks/bridge.mjs",
+              "to": "pilot/hooks/engine.mjs"
+            },
+            {
+              "confidence": "EXTRACTED",
+              "from": "pilot/hooks/bridge.mjs",
+              "relation": "imports_from",
+              "source_file": "pilot/hooks/bridge.mjs",
+              "to": "pilot/hooks/engine.mjs"
+            },
+            {
+              "confidence": "EXTRACTED",
+              "from": "pilot/hooks/codex-hook.mjs",
+              "relation": "imports",
+              "source_file": "pilot/hooks/codex-hook.mjs",
+              "to": "pilot/hooks/bridge.mjs"
+            },
+            {
+              "confidence": "EXTRACTED",
+              "from": "pilot/hooks/codex-hook.mjs",
+              "relation": "imports_from",
+              "source_file": "pilot/hooks/codex-hook.mjs",
+              "to": "pilot/hooks/bridge.mjs"
+            }
+          ],
+          "edge_confidence": {
+            "AMBIGUOUS": 0,
+            "EXTRACTED": 69,
+            "INFERRED": 0,
+            "OTHER": 0
+          },
+          "edges": 69,
+          "engine": "Graphify",
+          "graph_sha256": "e6104c7e3cdb9160f4ca8f22cad414d71b4c6bb43efae989c98b8e8f73c00ad3",
+          "input_manifest": {
+            "pilot/hooks/bridge.mjs": "75512377c48b750009e9799a47b4769a1e9b817ea41616f8978520e2ddbde740",
+            "pilot/hooks/codex-hook.mjs": "826a786c30c65bb3fb32a6fdaa5c0f4c2d6359e723b1b67d97ab151e02e0e673",
+            "pilot/hooks/engine.mjs": "df588d7f7036bca01d6ce44a217222a171738d7e59c2144a7c6e8a3b64e4fff2",
+            "pilot/prepare_hooks.py": "b7fa1ede7da8077349673d2607d1226e806a766b8d1ed1dd7863f2446efae951",
+            "replay-theater-codex/SKILL.md": "1f05cb1159aa361071c803a9b61aa1a7b1edd8bc9f0fea406ee7e37761cfd9b9"
+          },
+          "input_tokens": 0,
+          "mode": "code-only AST; no LLM, no clustering",
+          "nodes": 43,
+          "not_submitted_to_graphify": [
+            "replay-theater-codex/SKILL.md"
+          ],
+          "observed_files": [
+            "pilot/hooks/bridge.mjs",
+            "pilot/hooks/codex-hook.mjs",
+            "pilot/hooks/engine.mjs",
+            "pilot/prepare_hooks.py"
+          ],
+          "output_tokens": 0,
+          "unobserved_code_files": [],
+          "upstream": "https://github.com/Graphify-Labs/graphify",
+          "version": "0.9.136"
+        }
+      },
+      "id": "Replay Theater R2",
+      "logs_sha256": {
+        "replay-compare.log": "b5f5786d1441a1fbd52041c92e04c54806c902cbe7e18adb31bc718268efb41d",
+        "replay-group.log": "2444c432551f55c08ac1f2eefc9ffeef8322917322b9e9ef6877486c3ce96ea3",
+        "replay-hook.log": "18e9c92d0ae3254810cd9607d19ffa1c17a677ca25000d61b27e774c154edd85",
+        "replay-visual.log": "713daa04618fb3efe580a99e139e358f96de7d3165415e40d8dc3e10554130f4"
+      },
+      "mode": "ASSISTED_COMPARE_EXISTING_EXACT_ADAPTER",
+      "original_package_manifest_verified": 54,
+      "package_sha256": "b4b2ac354326d1b8b166e45254cedf4343c75f1cd5a400da3c4fea295ae28a09",
+      "regression": {
+        "grouping_fixture": 5,
+        "logic": 21,
+        "playwright": 12,
+        "subprocess_rollback": 7,
+        "total": 45,
+        "total_pass": 45
+      },
+      "source_inventory_verified": 9,
+      "upstream": "https://github.com/anthropics/claude-code-playground/tree/569c5283d9a0a7ee7938df85bb32e4f48cbb8c86/claude-code/mods/replay-theater"
+    },
+    {
+      "automatic_preflight": {
+        "no_install": true,
+        "reason": "script not in static quoted-heredoc subset",
+        "same_source_graph": true,
+        "status": "BLOCKED"
+      },
+      "graphify": {
+        "comparison": {
+          "mapped_source_files": [
+            "hooks/hooks.json",
+            "hooks/timestamp-inject.sh"
+          ],
+          "mappings": [
+            {
+              "id": "F01-F04",
+              "source": "hooks/timestamp-inject.sh",
+              "source_sha256": "beccaa1bf34dacf581ad397f157f70f13e97c64add5c5996ba0a29cdf04c82fb",
+              "status": "OBSERVED_BOTH",
+              "target": "clock_hook.py",
+              "target_sha256": "f99766757004cac2f3f5ad447a3ad1bb077d155efa30e1c0cdca8b54e2d5f32d"
+            },
+            {
+              "id": "F05-F06",
+              "source": "hooks/hooks.json",
+              "source_sha256": "bff12f2d3bbc8a3c0a61b372ef345f02a9deb842f866c676c57f7c860bd965ec",
+              "status": "UNOBSERVED",
+              "target": "install.py",
+              "target_sha256": "16af83e3424d31a58c623e332958bb8493ed79e1a7fce7ec8afa8784687b1f9a"
+            }
+          ],
+          "source_cross_file_relations": [],
+          "unmapped_source_code": [],
+          "unmapped_source_components": [
+            {
+              "kind": "plugin/settings",
+              "path": ".claude-plugin/marketplace.json",
+              "sha256": "f6f66b9dbba35222ba4513ea1662277a36ff79491a4b4e8edf1c39dad79e01f8"
+            },
+            {
+              "kind": "plugin/settings",
+              "path": ".claude-plugin/plugin.json",
+              "sha256": "a8f8fc089666d6ad5c3a860b8978fea1775a48fc14a41fb21a9b3a6bb9185951"
+            },
+            {
+              "kind": "instructions",
+              "path": "AGENTS.md",
+              "sha256": "deaf1d0e8c572925e650cc00fe7bc9ef32b38ad697db9ce06fd5e21406d578f6"
+            },
+            {
+              "kind": "instructions",
+              "path": "CLAUDE.md",
+              "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+            }
+          ],
+          "unmapped_target_code": [],
+          "warning": "Graph evidence is structural only, never proof of functional equivalence."
+        },
+        "source": {
+          "components": [
+            {
+              "kind": "plugin/settings",
+              "path": ".claude-plugin/marketplace.json",
+              "sha256": "f6f66b9dbba35222ba4513ea1662277a36ff79491a4b4e8edf1c39dad79e01f8"
+            },
+            {
+              "kind": "plugin/settings",
+              "path": ".claude-plugin/plugin.json",
+              "sha256": "a8f8fc089666d6ad5c3a860b8978fea1775a48fc14a41fb21a9b3a6bb9185951"
+            },
+            {
+              "kind": "instructions",
+              "path": "AGENTS.md",
+              "sha256": "deaf1d0e8c572925e650cc00fe7bc9ef32b38ad697db9ce06fd5e21406d578f6"
+            },
+            {
+              "kind": "instructions",
+              "path": "CLAUDE.md",
+              "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+            },
+            {
+              "kind": "hook",
+              "path": "hooks/hooks.json",
+              "sha256": "bff12f2d3bbc8a3c0a61b372ef345f02a9deb842f866c676c57f7c860bd965ec"
+            },
+            {
+              "kind": "hook",
+              "path": "hooks/timestamp-inject.sh",
+              "sha256": "beccaa1bf34dacf581ad397f157f70f13e97c64add5c5996ba0a29cdf04c82fb"
+            }
+          ],
+          "corpus_manifest": {
+            "hooks/timestamp-inject.sh": "beccaa1bf34dacf581ad397f157f70f13e97c64add5c5996ba0a29cdf04c82fb"
+          },
+          "cross_file_edges": [],
+          "edge_confidence": {
+            "AMBIGUOUS": 0,
+            "EXTRACTED": 1,
+            "INFERRED": 0,
+            "OTHER": 0
+          },
+          "edges": 1,
+          "engine": "Graphify",
+          "graph_sha256": "ab19deecaa982a5aaf0d27bf89cffd4209c4097fd6deb1fb4571255b1a92c0dc",
+          "input_manifest": {
+            ".claude-plugin/marketplace.json": "f6f66b9dbba35222ba4513ea1662277a36ff79491a4b4e8edf1c39dad79e01f8",
+            ".claude-plugin/plugin.json": "a8f8fc089666d6ad5c3a860b8978fea1775a48fc14a41fb21a9b3a6bb9185951",
+            ".gitignore": "74e53d460f90e9af6f440f7e780107dddbe07f57a009d4693bd1d78b6978d2f9",
+            "AGENTS.md": "deaf1d0e8c572925e650cc00fe7bc9ef32b38ad697db9ce06fd5e21406d578f6",
+            "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+            "LICENSE": "3ac1fb8549462f7311002fa805a122bba6ca5eb4c9a6109486016784877a4062",
+            "README.md": "4c16db6a9d44791092d248fe9ac5d887113f3a12efbcd96d7be6bf0aa8be71af",
+            "hooks/hooks.json": "bff12f2d3bbc8a3c0a61b372ef345f02a9deb842f866c676c57f7c860bd965ec",
+            "hooks/timestamp-inject.sh": "beccaa1bf34dacf581ad397f157f70f13e97c64add5c5996ba0a29cdf04c82fb"
+          },
+          "input_tokens": 0,
+          "mode": "code-only AST; no LLM, no clustering",
+          "nodes": 2,
+          "not_submitted_to_graphify": [
+            ".claude-plugin/marketplace.json",
+            ".claude-plugin/plugin.json",
+            ".gitignore",
+            "AGENTS.md",
+            "CLAUDE.md",
+            "LICENSE",
+            "README.md",
+            "hooks/hooks.json"
+          ],
+          "observed_files": [
+            "hooks/timestamp-inject.sh"
+          ],
+          "output_tokens": 0,
+          "unobserved_code_files": [],
+          "upstream": "https://github.com/Graphify-Labs/graphify",
+          "version": "0.9.136"
+        },
+        "target": {
+          "components": [
+            {
+              "kind": "skill",
+              "path": "skill/SKILL.md",
+              "sha256": "8d50ee1160857c4c63b727cace1c6b2bad093dc91c7132a75a4300d991cc6d4f"
+            }
+          ],
+          "corpus_manifest": {
+            "clock_hook.py": "f99766757004cac2f3f5ad447a3ad1bb077d155efa30e1c0cdca8b54e2d5f32d",
+            "install.py": "16af83e3424d31a58c623e332958bb8493ed79e1a7fce7ec8afa8784687b1f9a"
+          },
+          "cross_file_edges": [],
+          "edge_confidence": {
+            "AMBIGUOUS": 0,
+            "EXTRACTED": 53,
+            "INFERRED": 0,
+            "OTHER": 0
+          },
+          "edges": 53,
+          "engine": "Graphify",
+          "graph_sha256": "08b1b3fc251f3aa061b32575b6797fd0ebfd4311c50b8b145064e6f323d1a5c2",
+          "input_manifest": {
+            "clock_hook.py": "f99766757004cac2f3f5ad447a3ad1bb077d155efa30e1c0cdca8b54e2d5f32d",
+            "install.py": "16af83e3424d31a58c623e332958bb8493ed79e1a7fce7ec8afa8784687b1f9a",
+            "skill/SKILL.md": "8d50ee1160857c4c63b727cace1c6b2bad093dc91c7132a75a4300d991cc6d4f"
+          },
+          "input_tokens": 0,
+          "mode": "code-only AST; no LLM, no clustering",
+          "nodes": 26,
+          "not_submitted_to_graphify": [
+            "skill/SKILL.md"
+          ],
+          "observed_files": [
+            "clock_hook.py",
+            "install.py"
+          ],
+          "output_tokens": 0,
+          "unobserved_code_files": [],
+          "upstream": "https://github.com/Graphify-Labs/graphify",
+          "version": "0.9.136"
+        }
+      },
+      "id": "Claude Clock R3",
+      "logs_sha256": {
+        "clock-parity.log": "37d4445f1cda7ca357d037c4da66b6975b06213797a29cdefe2be76d20f5d20b"
+      },
+      "mode": "ASSISTED_COMPARE_EXISTING_EXACT_ADAPTER",
+      "original_package_manifest_verified": 35,
+      "package_sha256": "d0f616d5bfaa007f28d49c6cc8112320db48e013e154262f5c598ee965f0b486",
+      "regression": {
+        "historical_windows_not_repeated": 14,
+        "linux_pass": 22,
+        "total": 22
+      },
+      "source_inventory_verified": 9,
+      "upstream": "https://github.com/adrianR84/claude-code-clock/tree/6266829a360bb16a0f17912f69f7de3cc6b70958"
+    },
+    {
+      "graphify": {
+        "comparison": {
+          "mapped_source_files": [
+            "hooks-handlers/session-start.sh"
+          ],
+          "mappings": [
+            {
+              "id": "H001",
+              "source": "hooks-handlers/session-start.sh",
+              "source_sha256": "58efe97b7f5ccd384e0ee12a2f3dd2e75a38df35841a1b27ea6d9eb833c28912",
+              "status": "OBSERVED_BOTH",
+              "target": "H001.py",
+              "target_sha256": "decb3f3599dd0a9bb7b1d39e2ea210bbad9ae2592a68a794eca84bdda8458a79"
+            }
+          ],
+          "source_cross_file_relations": [],
+          "unmapped_source_code": [],
+          "unmapped_source_components": [
+            {
+              "kind": "plugin/settings",
+              "path": ".claude-plugin/plugin.json",
+              "sha256": "8e195dd839cb704af2ec926bbd822996398ea4cf310be1363d7ab791ba2242ae"
+            },
+            {
+              "kind": "hook",
+              "path": "hooks/hooks.json",
+              "sha256": "f941cedcbac07688675fb8d0fad741e9ba13900d73416409861001efe3fedba9"
+            }
+          ],
+          "unmapped_target_code": [],
+          "warning": "Graph evidence is structural only, never proof of functional equivalence."
+        },
+        "preview_manifest": {
+          "H001.json": "9cd16637e08db5d38ce84df8fe4e35da9638f4e8160da5aafdac8517391f7a6c",
+          "H001.py": "decb3f3599dd0a9bb7b1d39e2ea210bbad9ae2592a68a794eca84bdda8458a79",
+          "MANIFEST.json": "c675c19fc9a98387c5bd6acda0b42c22edfe5451e5412e9c3c9602d3f9ae4eb0",
+          "hook-template.json": "5a9860dc88a3d32089cfbb2d2bda832f62d4a8a263624952004298f1702a4884",
+          "plan.json": "bbbdd41b0e5fc8bfae8529b15255f65f1815c7cee000c737c02c5262e9e2eb82",
+          "upstream/.claude-plugin/plugin.json": "8e195dd839cb704af2ec926bbd822996398ea4cf310be1363d7ab791ba2242ae",
+          "upstream/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "upstream/README.md": "543754079554d2c58b72322edebcf09775a5fe74eafe1f5102c496388ab4aa82",
+          "upstream/hooks-handlers/session-start.sh": "58efe97b7f5ccd384e0ee12a2f3dd2e75a38df35841a1b27ea6d9eb833c28912",
+          "upstream/hooks/hooks.json": "f941cedcbac07688675fb8d0fad741e9ba13900d73416409861001efe3fedba9"
+        },
+        "source": {
+          "components": [
+            {
+              "kind": "plugin/settings",
+              "path": ".claude-plugin/plugin.json",
+              "sha256": "8e195dd839cb704af2ec926bbd822996398ea4cf310be1363d7ab791ba2242ae"
+            },
+            {
+              "kind": "hook",
+              "path": "hooks/hooks.json",
+              "sha256": "f941cedcbac07688675fb8d0fad741e9ba13900d73416409861001efe3fedba9"
+            }
+          ],
+          "corpus_manifest": {
+            "hooks-handlers/session-start.sh": "58efe97b7f5ccd384e0ee12a2f3dd2e75a38df35841a1b27ea6d9eb833c28912"
+          },
+          "cross_file_edges": [],
+          "edge_confidence": {
+            "AMBIGUOUS": 0,
+            "EXTRACTED": 1,
+            "INFERRED": 0,
+            "OTHER": 0
+          },
+          "edges": 1,
+          "engine": "Graphify",
+          "graph_sha256": "86eb764962a8faff0e825280079c8de8c47e63bbc093176440234f6abbf66e54",
+          "input_manifest": {
+            ".claude-plugin/plugin.json": "8e195dd839cb704af2ec926bbd822996398ea4cf310be1363d7ab791ba2242ae",
+            "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+            "README.md": "543754079554d2c58b72322edebcf09775a5fe74eafe1f5102c496388ab4aa82",
+            "hooks-handlers/session-start.sh": "58efe97b7f5ccd384e0ee12a2f3dd2e75a38df35841a1b27ea6d9eb833c28912",
+            "hooks/hooks.json": "f941cedcbac07688675fb8d0fad741e9ba13900d73416409861001efe3fedba9"
+          },
+          "input_tokens": 0,
+          "mode": "code-only AST; no LLM, no clustering",
+          "nodes": 2,
+          "not_submitted_to_graphify": [
+            ".claude-plugin/plugin.json",
+            "LICENSE",
+            "README.md",
+            "hooks/hooks.json"
+          ],
+          "observed_files": [
+            "hooks-handlers/session-start.sh"
+          ],
+          "output_tokens": 0,
+          "unobserved_code_files": [],
+          "upstream": "https://github.com/Graphify-Labs/graphify",
+          "version": "0.9.136"
+        },
+        "target": {
+          "components": [],
+          "corpus_manifest": {
+            "H001.py": "decb3f3599dd0a9bb7b1d39e2ea210bbad9ae2592a68a794eca84bdda8458a79"
+          },
+          "cross_file_edges": [],
+          "edge_confidence": {
+            "AMBIGUOUS": 0,
+            "EXTRACTED": 1,
+            "INFERRED": 0,
+            "OTHER": 0
+          },
+          "edges": 1,
+          "engine": "Graphify",
+          "graph_sha256": "2019ed7f94f93ef688233b7cd3bcf6c66dc55232e5262d2a3ecc6fb634e239ca",
+          "input_manifest": {
+            "H001.json": "9cd16637e08db5d38ce84df8fe4e35da9638f4e8160da5aafdac8517391f7a6c",
+            "H001.py": "decb3f3599dd0a9bb7b1d39e2ea210bbad9ae2592a68a794eca84bdda8458a79",
+            "MANIFEST.json": "c675c19fc9a98387c5bd6acda0b42c22edfe5451e5412e9c3c9602d3f9ae4eb0",
+            "hook-template.json": "5a9860dc88a3d32089cfbb2d2bda832f62d4a8a263624952004298f1702a4884",
+            "plan.json": "bbbdd41b0e5fc8bfae8529b15255f65f1815c7cee000c737c02c5262e9e2eb82"
+          },
+          "input_tokens": 0,
+          "mode": "code-only AST; no LLM, no clustering",
+          "nodes": 2,
+          "not_submitted_to_graphify": [
+            "H001.json",
+            "MANIFEST.json",
+            "hook-template.json",
+            "plan.json"
+          ],
+          "observed_files": [
+            "H001.py"
+          ],
+          "output_tokens": 0,
+          "unobserved_code_files": [],
+          "upstream": "https://github.com/Graphify-Labs/graphify",
+          "version": "0.9.136"
+        }
+      },
+      "id": "Explanatory Output Style 1.0.1",
+      "logs_sha256": {
+        "third-alpha1-tests.log": "cc9cd1fe9a3b1bcf7327b2ab11e995a595ea3f4838b413049467755b542bc6ed"
+      },
+      "mode": "AUTOMATIC_GRAPHIFY_PREPARE_APPLY_ROLLBACK",
+      "original_package_manifest_verified": 54,
+      "package_sha256": "de97c3d7e437ff6623531d9d795859c1949370453d99b3d1d410efb4f38739e9",
+      "regression": {
+        "canonical_oracle_sha256": "9cd16637e08db5d38ce84df8fe4e35da9638f4e8160da5aafdac8517391f7a6c",
+        "historical_windows_not_repeated": 27,
+        "linux_pass": 27,
+        "original_bash_oracle": "PASS",
+        "preview_bytes_match_historical_candidate": true,
+        "real_url_to_rollback": "PASS",
+        "total": 27
+      },
+      "upstream": "https://github.com/anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/explanatory-output-style"
+    }
+  ],
+  "warning": "Code graph observations do not establish functional parity or measure Codex token savings."
+}
