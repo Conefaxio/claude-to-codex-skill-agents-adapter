@@ -82,3 +82,23 @@ jobs:
           export PATH="$tmp/prefix:$tmp/prefix/bin:$PATH"
           test "$(ctc --version)" = "$(codex-transfer --version)"
           ctc --help
+
+
+  graphify-local-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Install optional pinned Graphify into temporary venv
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/cca-graphify"
+          "$RUNNER_TEMP/cca-graphify/bin/python" -m pip install --disable-pip-version-check graphifyy==0.9.136
+      - name: Real local graph extraction and workflow regression
+        shell: bash
+        run: |
+          CCA_GRAPHIFY_TEST_PYTHON="$RUNNER_TEMP/cca-graphify/bin/python" python -B -m unittest discover -s tests -p 'test_graphify_evidence.py' -v

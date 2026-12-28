@@ -5,12 +5,16 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 import adapter
 
 def load_report(work:pathlib.Path, demo=False):
+    def graph_view(g):
+        return {k:g[k] for k in ("version","mode","graph_sha256","nodes","edges","edge_confidence","observed_files","unobserved_code_files","not_submitted_to_graphify","components","input_tokens","output_tokens")}
     work=work.resolve(strict=True)
     preflight=work/"preflight.json"
     blocked=work/"blocked.json"
     if blocked.is_file() and not preflight.is_file():
         b=adapter.read_json(blocked)
-        return {"status":"BLOCKED","title":"Compatibility gap detected","reason":str(b.get("reason","Unsupported capability")),"action":str(b.get("action","Assisted analysis required")),"demo":demo,"handlers":[]}
+        result={"status":"BLOCKED","title":"Compatibility gap detected","reason":str(b.get("reason","Unsupported capability")),"action":str(b.get("action","Assisted analysis required")),"demo":demo,"handlers":[]}
+        if "graphify_source" in b:result["graphify"]={"source":graph_view(b["graphify_source"])}
+        return result
     p=adapter.read_json(preflight);plan=p["plan"];sha=p["plan_sha256"]
     if adapter.sha(adapter.encoded(plan))!=sha:raise ValueError("preflight plan integrity mismatch")
     a=plan["analysis"]; coverage=a["estimated_handler_coverage"]
@@ -20,6 +24,9 @@ def load_report(work:pathlib.Path, demo=False):
             "project":"Sanitized project workspace" if demo else plan["project"],"plan_sha256":sha,
             "coverage":coverage,"permissions":plan["permissions"],"gaps":plan["gaps"],
             "handlers":handlers,"demo":demo,"tests":[],"native":"Not yet qualified"}
+    if "graphify_evidence" in plan:
+        g=plan["graphify_evidence"]
+        result["graphify"]={"source":graph_view(g["source"]),"target":graph_view(g["target"]),"comparison":g["comparison"]}
     impl=work/"implementation.json"
     if impl.is_file():
         data=adapter.read_json(impl)
@@ -27,6 +34,9 @@ def load_report(work:pathlib.Path, demo=False):
         tests=data.get("tests",[])
         expected={r["id"]:adapter.sha(adapter.encoded(r["output"])) for r in a["handlers"]}
         valid=len(tests)==len(expected) and len({r.get("id") for r in tests})==len(expected) and all(r.get("status")=="PASS" and r.get("expected_sha256")==expected.get(r.get("id"))==r.get("actual_sha256") for r in tests)
+        if "graphify" in result:
+            valid=valid and data.get("graphify_candidate_bytes_match") is True
+            result["graphify"]["candidate_bytes_match"]=data.get("graphify_candidate_bytes_match") is True
         result["tests"]=[{"id":r.get("id"),"status":r.get("status")} for r in tests]
         result["status"]="STATIC_QA_PASS" if valid else "BLOCKED"
         result["title"]="Static QA complete" if valid else "Validation blocked"

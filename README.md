@@ -37,6 +37,37 @@ codex-transfer list
 
 ![Synthetic ctc convert demonstration](docs/demo-ctc.gif)
 
+## Experimental Graphify integration (feature branch; not in the published alpha)
+
+[Graphify](https://github.com/Graphify-Labs/graphify) can add local, traceable code-structure evidence to the existing acceptance plan. CCA compares the exact Claude source with a deterministic Codex candidate preview **before** approval; it never compares graph sizes as a substitute for parity.
+
+- Opt in explicitly. CCA still works without Graphify; no installation is triggered automatically.
+- Graphify 0.9.136 requires Python 3.11.5 or newer (below 3.15). Install only into a trusted isolated environment after authorizing this dependency, not a source checkout.
+- Run the usual CCA workflow with an absolute path to that environment's interpreter. The graph-enabled path fails closed on missing, malformed or stale evidence. It retains the existing literal-output tests, native review and rollback.
+
+```bash
+# Optional, after approval of the dependency installation:
+python -m venv /absolute/path/cca-graphify-venv
+/absolute/path/cca-graphify-venv/bin/python -m pip install graphifyy==0.9.136
+# Windows: use the venv's Scripts/python.exe instead of bin/python.
+python -I -B claude-to-codex-adapter-cca/scripts/workflow.py prepare \
+  <public-pinned-GitHub-URL> <existing-project> <new-work-directory> \
+  --graphify-python /absolute/path/cca-graphify-venv/bin/python
+```
+
+The local HTML report now presents source/preview node and edge counts, hashes, explicit source-to-target mappings, graph-observation gaps and separate component review items. Raw code-only graphs are retained under `graphify-source/output/graphify-out/graph.json` and `graphify-target/output/graphify-out/graph.json`; use them to investigate exact relationships with the local Graphify query tools; consult the pinned upstream documentation for syntax. The preflight seals each graph and its input files; the apply step checks those seals and verifies that the generated candidate is byte-identical to the preview before any project installation.
+
+For assisted migrations, use the same evidence engine directly on explicitly selected local source and target scopes (200 files / 10 MB maximum each):
+```bash
+python -I -B claude-to-codex-adapter-cca/scripts/graphify_evidence.py inspect \
+  <source> <new-output-directory> --graphify-python <absolute-venv-python>
+python -I -B claude-to-codex-adapter-cca/scripts/graphify_evidence.py compare \
+  <source> <target> <mapping.json> <new-output-directory> --graphify-python <absolute-venv-python>
+```
+The mapping JSON is a list of explicit file relationships, e.g. `[{"id":"H001","source":"hooks/handler.sh","target":"hooks/H001.py"}]`. Cross-file relations absent from the target graph are review leads, not proof of lost behavior. Neither command executes or installs source files.
+
+Only an allowlisted subset of code bytes is copied into isolated extraction directories. Documentation, configurations, manifests and other excluded files remain visible in the separately hashed inventory; semantic document extraction is intentionally disabled. Graphify runs with `GRAPHIFY_BACKEND=none`, no inherited provider credentials, code-only mode, and Python audit guards against sockets and child processes. This is a defense-in-depth process guard, not an OS sandbox for hostile installed packages. Both graph token counters must be zero. Unsupported Claude functionality stays blocked. Graphify provides structural context; it does not certify native lifecycle, arbitrary skills/agents, functional equivalence, or token savings in a real Codex session.
+
 ## Automatic support in this Alpha
 - Claude plugin manifests with a strictly classified source tree, license file and `hooks/hooks.json`.
 - Synchronous command hooks for `SessionStart` and `UserPromptSubmit`, where the source is a quoted, literal JSON heredoc emitted by Bash. The generated Python hook reproduces the JSON without running upstream code.

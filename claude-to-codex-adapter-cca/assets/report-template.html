@@ -47,6 +47,7 @@ main{min-width:0;max-width:1600px;padding:30px 27px 36px;width:100%;margin:0 aut
   <section class="panel evidence"><h2>Evidence &amp; limits</h2><div class="evline"><svg class="ico" viewBox="0 0 24 24"><path d="M4 10c0-4 3-7 8-7s8 3 8 7M7 11a5 5 0 0 1 10 0c0 4-1 7-3 10M10 12c0 3-1 6-3 8M13 12c0 4-1 7-2 10M4 14c0 2 0 3-1 5"/></svg><b>Evidence (plan hash)</b><span class="hash mono" id="hash"></span><button class="secondary" id="copy-hash" aria-label="Copy plan hash"><svg class="ico" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></svg></button></div>
    <div class="limits"><svg class="ico" viewBox="0 0 24 24"><path d="m12 3 10 18H2zM12 9v5M12 17v1"/></svg><b>Limitations</b><ul id="limits"></ul></div><p class="subtle" id="project" style="margin:16px 0 0;overflow-wrap:anywhere"></p></section>
  </section>
+ <section class="panel evidence hidden" id="graphify-panel" aria-labelledby="graphify-heading"><h2 id="graphify-heading">Graphify structural evidence</h2><p class="subtle">Code-only AST, no model extraction. Structural observations do not establish functional parity.</p><ul id="graphify-details"></ul></section>
 </main>
 </div>
 <script type="application/json" id="report">__REPORT_JSON__</script>
@@ -71,6 +72,24 @@ if(data.status==='BLOCKED'){
  set('hash','sha256: '+data.plan_sha256);for(const gap of data.gaps) $('limits').append(elt('li',gap));$('limits').append(elt('li','Static handler coverage is not a universal feature-parity guarantee.'));set('project','Target: '+data.project);
  if(data.demo){set('subtitle','Sanitized demonstration — no executable approval.');$('copy-approval').disabled=true;set('notice','Preview only.')}
  else if(data.status!=='AWAITING_APPROVAL'){$('copy-approval').disabled=true;set('notice','Implementation receipt recorded; verify native behavior.')}
+}
+if(data.graphify){
+ const g=data.graphify; $('graphify-panel').classList.remove('hidden'); const list=$('graphify-details');
+ for(const [name,side] of [["Source",g.source],["Generated preview",g.target]]){
+  if(!side)continue;
+  list.append(elt('li',name+' (Graphify '+side.version+'): '+side.nodes+' nodes, '+side.edges+' edges; '+side.observed_files.length+' code files observed. Model tokens: '+side.input_tokens+'/'+side.output_tokens+'.'));
+  list.append(elt('li',name+' graph SHA-256: '+side.graph_sha256,'mono'));
+  list.append(elt('li',name+' edge provenance: '+Object.entries(side.edge_confidence).map(([k,v])=>k+' '+v).join(', ')));
+  if(side.unobserved_code_files.length)list.append(elt('li',name+' unobserved code: '+side.unobserved_code_files.join(', ')));
+  if(side.not_submitted_to_graphify.length)list.append(elt('li',name+' not submitted to Graphify (separate inventory): '+side.not_submitted_to_graphify.join(', ')));
+ }
+ if(g.comparison){
+  for(const m of g.comparison.mappings)list.append(elt('li',m.id+': '+m.source+' → '+m.target+' ('+m.status+')'));
+  if(g.comparison.unmapped_source_code.length)list.append(elt('li','Unmapped source code: '+g.comparison.unmapped_source_code.join(', ')));
+  for(const e of g.comparison.source_cross_file_relations)list.append(elt('li','Source relation: '+e.from+' → '+e.to+' / '+e.relation+' ('+e.confidence+', '+e.status+')'));
+  for(const m of g.comparison.unmapped_source_components)list.append(elt('li','Separate component review: '+m.kind+' / '+m.path));
+ }
+ if(g.candidate_bytes_match===true)list.append(elt('li','Installed candidate bytes matched the approved generated preview.'));
 }
 async function copy(text){try{await navigator.clipboard.writeText(text);return true}catch{const ta=elt('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();return ok}}
 $('copy-approval').addEventListener('click',async()=>{if(data.demo||data.status!=='AWAITING_APPROVAL')return;const ok=await copy('Approve CCA implementation plan SHA-256 '+data.plan_sha256+' for the displayed project and permissions.');set('notice',ok?'Approval request copied. Paste into Codex.':'Copy the plan hash manually. Approval is in Codex.')});
